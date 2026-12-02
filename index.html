@@ -1,0 +1,2666 @@
+<!DOCTYPE html>
+<html class='dark' lang='id'>
+<head>
+  <meta charset='UTF-8'>
+  <meta name='robots' content='noindex, nofollow'>
+  <link rel='manifest' href='./manifest.json'>
+  <meta content='width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no' name='viewport'>
+  <meta content='#0f172a' name='theme-color'>
+  <meta content='yes' name='mobile-web-app-capable'>
+  <meta content='yes' name='apple-mobile-web-app-capable'>
+  <meta content='black-translucent' name='apple-mobile-web-app-status-bar-style'>
+  <title>TeachMate Pro V5.2 - Pak Puguh</title>
+
+  <link href='https://lh3.googleusercontent.com/d/1fmbB1Hp-aP7EyiTJsyx3SO-r3HevxuDu' rel='icon' type='image/png'>
+  <link href='./icon-192.png' rel='apple-touch-icon'>
+  <meta content='https://lh3.googleusercontent.com/d/1fmbB1Hp-aP7EyiTJsyx3SO-r3HevxuDu' name='msapplication-TileImage'>
+
+  <script src='https://cdn.tailwindcss.com'></script>
+  <link href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css' rel='stylesheet'>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] }
+        }
+      }
+    };
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    body { font-family: 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; margin: 0; padding: 0; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes pulse-dot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.65; }
+    }
+    .live-dot { animation: pulse-dot 1.6s infinite ease-in-out; }
+  </style>
+</head>
+<body class='bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 min-h-screen transition-colors duration-200'>
+
+  <div class='min-h-screen flex flex-col md:flex-row'>
+
+    <!-- SIDEBAR KIRI (DESKTOP) -->
+    <aside class='hidden md:flex md:w-64 md:flex-col md:fixed md:inset-y-0 z-30 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 select-none'>
+      <div class='p-5 border-b border-slate-100 dark:border-slate-800 flex items-center gap-3'>
+        <div class='w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center text-white font-bold shadow-sm text-lg'>
+          <i class='fa-solid fa-graduation-cap'></i>
+        </div>
+        <div>
+          <h1 class='font-bold text-base leading-tight'>TeachMate <span class='text-xs font-bold text-indigo-500'>V5.2</span></h1>
+          <p class='text-[11px] text-slate-400'>Portal Guru &amp; Les</p>
+        </div>
+      </div>
+
+      <div class='px-4 py-3 mx-3 mt-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/60 dark:border-slate-800 space-y-1.5'>
+        <div class='flex items-center justify-between'>
+          <span class='text-[10px] font-bold uppercase tracking-wider text-slate-400'>Waktu Sekarang</span>
+          <span class='text-xs font-mono font-bold text-indigo-600 dark:text-indigo-400' id='liveClockSidebar'>--:--:--</span>
+        </div>
+        <div class='text-[11px] text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5 font-medium' id='syncStatusDesktop'>
+          <span class='w-2 h-2 rounded-full bg-emerald-500'></span> Cloud &amp; Cache Siap
+        </div>
+      </div>
+
+      <nav class='flex-1 px-3 py-4 space-y-1'>
+        <button class='w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow-sm transition' id='side-today' onclick='switchTab(&apos;today&apos;)'>
+          <i class='fa-solid fa-calendar-day w-4 text-center text-sm'></i>
+          <span>Agenda Hari Ini</span>
+        </button>
+        <button class='w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition' id='side-schedule' onclick='switchTab(&apos;schedule&apos;)'>
+          <i class='fa-solid fa-calendar-days w-4 text-center text-sm'></i>
+          <span>Jadwal &amp; Les</span>
+        </button>
+        <button class='w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition' id='side-jurnal' onclick='switchTab(&apos;jurnal&apos;)'>
+          <i class='fa-solid fa-book w-4 text-center text-sm'></i>
+          <span>Jurnal Mengajar</span>
+        </button>
+        <button class='w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition' id='side-catatan' onclick='switchTab(&apos;catatan&apos;)'>
+          <i class='fa-solid fa-note-sticky w-4 text-center text-sm'></i>
+          <span>Catatan &amp; Galeri</span>
+        </button>
+        <button class='w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition' id='side-settings' onclick='switchTab(&apos;settings&apos;)'>
+          <i class='fa-solid fa-sliders w-4 text-center text-sm'></i>
+          <span>Laporan CSV &amp; Pengaturan</span>
+        </button>
+      </nav>
+
+      <div class='p-4 border-t border-slate-100 dark:border-slate-800 space-y-2'>
+        <div class='flex gap-2'>
+          <button class='flex-1 py-2 px-3 rounded-xl bg-indigo-50 dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 text-xs font-semibold flex items-center justify-center gap-1.5 hover:bg-indigo-100 transition' onclick='flushOfflineQueue(); pullFromCloud(false);'>
+            <i class='fa-solid fa-arrows-rotate' id='syncIconDesktop'></i>
+            <span>Sinkron</span>
+          </button>
+          <button class='w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300' onclick='toggleTheme()'>
+            <i class='fa-solid fa-sun text-amber-400' id='themeIconDesktop'></i>
+          </button>
+        </div>
+        <p class='text-[10px] text-slate-400 text-center pt-1'>SMPN 6 Yogyakarta &#8226; Pak Puguh</p>
+      </div>
+    </aside>
+
+    <!-- KONTEN UTAMA -->
+    <div class='flex-1 md:pl-64 flex flex-col min-h-screen pb-24 md:pb-10'>
+
+      <!-- TOP BAR MOBILE -->
+      <header class='md:hidden sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 px-4 py-3'>
+        <div class='flex items-center justify-between'>
+          <div class='flex items-center gap-2.5'>
+            <div class='w-9 h-9 rounded-xl bg-indigo-600 flex items-center justify-center text-white font-bold shadow-sm'>
+              <i class='fa-solid fa-graduation-cap'></i>
+            </div>
+            <div>
+              <h1 class='font-bold text-sm leading-tight'>TeachMate <span class='text-xs font-semibold text-indigo-500'>V5.2</span></h1>
+              <p class='text-[11px] text-emerald-600 dark:text-emerald-400 flex items-center gap-1' id='syncStatusText'>
+                <span class='w-1.5 h-1.5 rounded-full bg-emerald-500'></span> Cloud &amp; Cache Siap
+              </p>
+            </div>
+          </div>
+          <div class='flex items-center gap-2'>
+            <span class='text-[11px] font-mono font-bold px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300' id='liveClockHeader'>--:--:--</span>
+            <button class='px-2.5 py-1.5 rounded-lg bg-indigo-50 dark:bg-slate-800 text-xs font-semibold text-indigo-600 dark:text-indigo-400' onclick='flushOfflineQueue(); pullFromCloud(false);'>
+              <i class='fa-solid fa-arrows-rotate' id='syncIcon'></i>
+            </button>
+            <button class='w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300' onclick='toggleTheme()'>
+              <i class='fa-solid fa-sun text-amber-400' id='themeIcon'></i>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- TOP BAR DESKTOP -->
+      <header class='hidden md:flex sticky top-0 z-20 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 px-8 py-3.5 items-center justify-between'>
+        <div>
+          <h2 class='font-bold text-base text-slate-800 dark:text-slate-100' id='desktopPageTitle'>Dashboard &amp; Agenda Hari Ini</h2>
+          <p class='text-xs text-slate-400'>Tersimpan otomatis di memori perangkat &amp; tersinkron ke Google Sheets</p>
+        </div>
+        <div class='flex items-center gap-2.5'>
+          <button class='px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition' onclick='openLogLesModal()'>
+            <i class='fa-solid fa-plus'></i> Catat Sesi Les
+          </button>
+          <button class='px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition' onclick='openAddScheduleModal()'>
+            <i class='fa-solid fa-calendar-plus'></i> Tambah Agenda
+          </button>
+        </div>
+      </header>
+
+      <main class='w-full max-w-6xl mx-auto px-4 md:px-8 pt-4 md:pt-6'>
+
+        <!-- TAB 1: HARI INI -->
+        <section id='tab-today'>
+          <div class='grid grid-cols-1 lg:grid-cols-12 gap-6 items-start'>
+            <div class='lg:col-span-7 space-y-4'>
+              <div class='bg-white dark:bg-slate-900 rounded-2xl p-3.5 border border-slate-200/80 dark:border-slate-800 shadow-sm'>
+                <div class='flex items-center justify-between mb-2.5'>
+                  <button class='w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center hover:bg-slate-200 transition' onclick='shiftDate(-1)'><i class='fa-solid fa-chevron-left text-xs'></i></button>
+                  <div class='text-center'>
+                    <input class='bg-transparent font-bold text-sm text-center cursor-pointer focus:outline-none' id='selectedDateInput' onchange='onDateChange(this.value)' type='date'>
+                    <p class='text-xs text-slate-500 dark:text-slate-400' id='selectedDayLabel'></p>
+                  </div>
+                  <button class='w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center hover:bg-slate-200 transition' onclick='shiftDate(1)'><i class='fa-solid fa-chevron-right text-xs'></i></button>
+                </div>
+                <div class='flex items-center justify-between gap-2 pt-2.5 border-t border-slate-100 dark:border-slate-800'>
+                  <button class='text-xs font-semibold text-indigo-600 dark:text-indigo-400 px-3 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950/60' onclick='goToday()'>Hari Ini</button>
+                  <div class='flex items-center gap-1.5 flex-1 justify-end'>
+                    <span class='text-xs text-slate-400'><i class='fa-regular fa-clock'></i> Mode Jam:</span>
+                    <select class='text-xs font-semibold bg-slate-100 dark:bg-slate-800 rounded-lg px-2.5 py-1.5 border-0 focus:ring-1 focus:ring-indigo-500' id='dailyPresetSelect' onchange='onChangeDailyPreset(this.value)'></select>
+                  </div>
+                </div>
+              </div>
+
+              <button class='hidden w-full text-left rounded-2xl p-3.5 bg-amber-500/15 border border-amber-500/50 text-amber-700 dark:text-amber-300 text-xs font-bold' id='missingBanner' onclick='openReminder()' type='button'></button>
+
+              <!-- Hero Card -->
+              <div class='rounded-2xl p-4 md:p-5 bg-gradient-to-br from-indigo-600 to-violet-700 text-white shadow-md' id='heroNextCard'></div>
+
+              <!-- Timeline List -->
+              <div>
+                <div class='flex items-center justify-between mb-2.5'>
+                  <h2 class='text-xs font-bold uppercase tracking-wider text-slate-400'>Timeline Jadwal Mengajar</h2>
+                  <button class='text-xs font-semibold text-indigo-500 hover:underline' onclick='openAddScheduleModal()'>+ Tambah Agenda</button>
+                </div>
+                <div class='space-y-2.5' id='timelineContainer'></div>
+              </div>
+            </div>
+
+            <!-- WIDGET KANAN DESKTOP -->
+            <div class='hidden lg:block lg:col-span-5 space-y-5 sticky top-20'>
+              <div class='bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-3.5'>
+                <div class='flex items-center justify-between'>
+                  <h3 class='font-bold text-sm flex items-center gap-2'>
+                    <i class='fa-solid fa-wallet text-emerald-500'></i> Ringkasan Tagihan Les
+                  </h3>
+                  <button class='text-xs text-indigo-500 font-semibold hover:underline' onclick='switchTab(&apos;schedule&apos;); switchSchedSubTab(&apos;rekap-les&apos;);'>Buka Detail &#8594;</button>
+                </div>
+                <div class='grid grid-cols-2 gap-2.5'>
+                  <div class='p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70'>
+                    <p class='text-[11px] text-slate-400'>Sesi Belum Lunas</p>
+                    <p class='text-lg font-bold text-amber-500 mt-0.5' id='sideUnbilledCount'>0 Sesi</p>
+                  </div>
+                  <div class='p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70'>
+                    <p class='text-[11px] text-slate-400'>Total Tagihan</p>
+                    <p class='text-lg font-bold text-emerald-500 mt-0.5' id='sideUnbilledTotal'>Rp 0</p>
+                  </div>
+                </div>
+                <div class='space-y-2 pt-1' id='sideStudentQuickList'></div>
+              </div>
+
+              <div class='bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-3'>
+                <div class='flex items-center justify-between'>
+                  <h3 class='font-bold text-sm flex items-center gap-2'>
+                    <i class='fa-solid fa-book-bookmark text-indigo-500'></i> Jurnal Kelas Terakhir
+                  </h3>
+                  <button class='text-xs text-emerald-500 font-semibold hover:underline' onclick='switchTab(&apos;settings&apos;)'>Export CSV</button>
+                </div>
+                <div class='space-y-2' id='sideRecentJurnalList'></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: JADWAL & LES -->
+        <section class='space-y-5 hidden' id='tab-schedule'>
+          <div class='max-w-xl grid grid-cols-4 gap-1 bg-slate-200/70 dark:bg-slate-900 p-1 rounded-xl text-xs font-semibold'>
+            <button class='py-2 rounded-lg bg-white dark:bg-slate-800 shadow-sm text-indigo-600 dark:text-indigo-400' id='subBtn-rekap-les' onclick='switchSchedSubTab(&apos;rekap-les&apos;)'>Rekap Les</button>
+            <button class='py-2 rounded-lg text-slate-500' id='subBtn-slot' onclick='switchSchedSubTab(&apos;slot&apos;)'>Cek Kosong</button>
+            <button class='py-2 rounded-lg text-slate-500' id='subBtn-list' onclick='switchSchedSubTab(&apos;list&apos;)'>Semua Jadwal</button>
+            <button class='py-2 rounded-lg text-slate-500' id='subBtn-preset' onclick='switchSchedSubTab(&apos;preset&apos;)'>Preset JP</button>
+          </div>
+
+          <div class='space-y-4' id='subTab-rekap-les'>
+            <div class='flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm'>
+              <div class='flex items-center gap-6'>
+                <div>
+                  <p class='text-[11px] text-slate-400'>Total Sesi Belum Lunas</p>
+                  <p class='text-xl font-bold text-amber-500 mt-0.5' id='unbilledCount'>0 Sesi</p>
+                </div>
+                <div class='h-8 w-[1px] bg-slate-200 dark:bg-slate-800'></div>
+                <div>
+                  <p class='text-[11px] text-slate-400'>Total Nominal Belum Ditagih</p>
+                  <p class='text-xl font-bold text-emerald-500 mt-0.5' id='unbilledTotal'>Rp 0</p>
+                </div>
+              </div>
+              <div class='flex gap-2'>
+                <button class='px-4 py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm' onclick='openLogLesModal()'><i class='fa-solid fa-plus'></i> Catat Sesi</button>
+                <button class='px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-semibold' onclick='openQrisModal()'><i class='fa-solid fa-qrcode text-indigo-500'></i> QRIS</button>
+                <button class='px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-semibold' onclick='openStudentModal()' title='Tambah Siswa Baru'><i class='fa-solid fa-user-plus'></i></button>
+              </div>
+            </div>
+            <div class='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 items-start' id='studentCardsContainer'></div>
+          </div>
+
+          <div class='hidden' id='subTab-slot'>
+            <div class='bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-4'>
+              <div class='flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-3'>
+                <div>
+                  <h3 class='font-bold text-sm flex items-center gap-2'><i class='fa-solid fa-magnifying-glass-chart text-indigo-500'></i> Pencari Slot Les Kosong</h3>
+                  <p class='text-[11px] text-slate-400 mt-0.5'>Senin-Kamis pkl 15.00, Jumat pkl 14.00</p>
+                </div>
+                <div class='grid grid-cols-2 gap-2 sm:w-80'>
+                  <div><label class='text-[10px] text-slate-400 block mb-0.5'>Tanggal</label><input class='w-full text-xs bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-1.5 border-0' id='slotCheckDate' onchange='renderFreeSlots()' type='date'></div>
+                  <div><label class='text-[10px] text-slate-400 block mb-0.5'>Durasi</label><select class='w-full text-xs bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-1.5 border-0' id='slotCheckDuration' onchange='renderFreeSlots()'><option value='60'>60 Menit</option><option selected='selected' value='90'>90 Menit</option><option value='120'>120 Menit</option></select></div>
+                </div>
+              </div>
+              <div class='space-y-2' id='freeSlotsResult'></div>
+            </div>
+          </div>
+
+          <div class='space-y-3 hidden' id='subTab-list'>
+            <div class='flex items-center justify-between'>
+              <select class='text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-3.5 py-2' id='filterDaySchedule' onchange='renderMasterScheduleList()'>
+                <option value='ALL'>Semua Hari Rutin</option>
+                <option value='Senin'>Senin</option><option value='Selasa'>Selasa</option><option value='Rabu'>Rabu</option><option value='Kamis'>Kamis</option><option value='Jumat'>Jumat</option><option value='Sabtu'>Sabtu</option><option value='Minggu'>Minggu</option>
+                <option value='KHUSUS'>Agenda Tanggal Khusus</option>
+              </select>
+              <button class='px-3.5 py-2 rounded-xl bg-indigo-600 text-white text-xs font-semibold' onclick='openAddScheduleModal()'>+ Tambah Jadwal</button>
+            </div>
+            <div class='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3' id='masterScheduleList'></div>
+          </div>
+
+          <div class='hidden' id='subTab-preset'>
+            <div class='max-w-xl bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-3'>
+              <div class='flex items-center justify-between'><h3 class='font-bold text-sm'>Konversi JP (0 - 9) ke Jam Nyata</h3><button class='text-xs text-indigo-500 font-semibold' onclick='openNewPresetModal()' type='button'>+ Preset Baru</button></div>
+              <select class='w-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-2' id='presetEditorSelect' onchange='loadPresetToEditor(this.value)'></select>
+              <div class='space-y-1.5 max-h-96 overflow-y-auto pr-1' id='presetSlotsEditor'></div>
+              <button class='w-full py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-bold' onclick='saveCurrentPreset()'>Simpan Preset</button>
+            </div>
+          </div>
+        </section>
+
+        <section class='space-y-4 hidden' id='tab-jurnal'>
+          <div class='space-y-2' id='jurnalMissingList'></div>
+          <div class='bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm grid grid-cols-2 gap-2'>
+            <div><label class='text-[11px] text-slate-400 block mb-1'>Bulan</label><input class='w-full text-xs bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-2' id='jurnalFilterMonth' onchange='renderJurnalTab()' type='month'></div>
+            <div><label class='text-[11px] text-slate-400 block mb-1'>Kelas</label><select class='w-full text-xs bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-2' id='jurnalFilterClass' onchange='renderJurnalTab()'></select></div>
+          </div>
+          <div class='space-y-3' id='jurnalList'></div>
+        </section>
+
+        <!-- TAB 3: CATATAN & REFERENSI -->
+        <section class='space-y-5 hidden' id='tab-catatan'>
+          <div class='max-w-xs grid grid-cols-2 gap-1 bg-slate-200/70 dark:bg-slate-900 p-1 rounded-xl text-xs font-semibold'>
+            <button class='py-2 rounded-lg bg-white dark:bg-slate-800 shadow-sm text-indigo-600 dark:text-indigo-400' id='catBtn-referensi' onclick='switchCatatanSubTab(&apos;referensi&apos;)'>Galeri Jadwal</button>
+            <button class='py-2 rounded-lg text-slate-500' id='catBtn-agenda' onclick='switchCatatanSubTab(&apos;agenda&apos;)'>Catatan Rapat</button>
+          </div>
+
+          <div class='space-y-4' id='catSub-referensi'>
+            <div class='flex justify-between items-center bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm'>
+              <div><h3 class='font-bold text-sm'>Arsip Gambar Jadwal Sekolah</h3><p class='text-[11px] text-slate-400'>Upload foto jadwal mengajar, klinis, BINSA, dll.</p></div>
+              <button class='px-3.5 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold shadow-sm' onclick='openUploadRefModal()'><i class='fa-solid fa-cloud-arrow-up mr-1'></i> Upload</button>
+            </div>
+            <div class='grid grid-cols-2 gap-2'>
+              <input class='col-span-2 text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2' id='refSearch' oninput='renderReferensiGrid()' placeholder='Cari judul...' type='search'>
+              <select class='text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2' id='refCategory' onchange='renderReferensiGrid()'></select>
+              <select class='text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2' id='refSort' onchange='setSort(&apos;ref&apos;, this.value); renderReferensiGrid()'><option value='new'>Terbaru di atas</option><option value='old'>Terlama di atas</option><option value='az'>Judul A - Z</option></select>
+            </div>
+            <div class='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4' id='referensiGridContainer'></div>
+          </div>
+
+          <div class='space-y-4 hidden' id='catSub-agenda'>
+            <div class='flex justify-between items-center bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm'>
+              <div><h3 class='font-bold text-sm'>Catatan Rapat &amp; Pengumuman</h3><p class='text-[11px] text-slate-400'>Catat hasil rapat dinas atau info sekolah.</p></div>
+              <button class='px-3.5 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold shadow-sm' onclick='openCatatanModal()'><i class='fa-solid fa-plus mr-1'></i> Buat Catatan</button>
+            </div>
+            <div class='grid grid-cols-2 gap-2'>
+              <input class='col-span-2 text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2' id='noteSearch' oninput='renderCatatanList()' placeholder='Cari judul...' type='search'>
+              <select class='text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2' id='noteCategory' onchange='renderCatatanList()'></select>
+              <select class='text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2' id='noteSort' onchange='setSort(&apos;note&apos;, this.value); renderCatatanList()'><option value='new'>Terbaru di atas</option><option value='old'>Terlama di atas</option><option value='az'>Judul A - Z</option></select>
+            </div>
+            <div class='space-y-3' id='catatanListContainer'></div>
+          </div>
+        </section>
+
+        <!-- TAB 4: PENGATURAN -->
+        <section class='hidden' id='tab-settings'>
+          <div class='grid grid-cols-1 lg:grid-cols-2 gap-6 items-start'>
+            <div class='space-y-5'>
+              <div class='bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-3.5 shadow-sm'>
+                <h3 class='font-bold text-sm flex items-center gap-2'><i class='fa-solid fa-file-csv text-emerald-500'></i> Export Laporan Jurnal (CSV)</h3>
+                <div class='grid grid-cols-2 gap-2.5'>
+                  <div><label class='text-[11px] text-slate-400 block mb-1'>Bulan</label><input class='w-full text-xs bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-2' id='csvFilterMonth' type='month'></div>
+                  <div><label class='text-[11px] text-slate-400 block mb-1'>Kelas</label><select class='w-full text-xs bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-2' id='csvFilterClass'><option value='ALL'>Semua Kelas</option></select></div>
+                </div>
+                <button class='w-full py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold flex items-center justify-center gap-1.5' onclick='exportJurnalToCSV()'><i class='fa-solid fa-download'></i> Download CSV</button>
+              </div>
+
+              <div class='bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-3 shadow-sm'>
+                <h3 class='font-bold text-sm flex items-center gap-2'><i class='fa-solid fa-cloud-arrow-up text-indigo-500'></i> Status Sinkronisasi Offline</h3>
+                <p class='text-xs text-slate-400' id='offlineQueueInfo'>Semua data sudah tersinkron dengan Google Sheets.</p>
+                <button class='w-full py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-bold' onclick='flushOfflineQueue(); pullFromCloud(false);'>
+                  <i class='fa-solid fa-arrows-rotate mr-1'></i> Paksa Sinkronisasi Sekarang
+                </button>
+              </div>
+            </div>
+
+            <div class='space-y-5'>
+            <div class='bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-2 shadow-sm'>
+              <h3 class='font-bold text-sm flex items-center gap-2'><i class='fa-solid fa-bell text-amber-500'></i> Pengingat Jurnal</h3>
+              <p class='text-[11px] text-slate-400'>Centang jadwal yang wajib diisi jurnalnya. Yang dicek: 7 hari terakhir.</p>
+              <div class='space-y-1 max-h-60 overflow-y-auto' id='jurnalRulesList'></div>
+            </div>
+            <div class='bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-2 shadow-sm'>
+              <h3 class='font-bold text-sm flex items-center gap-2'><i class='fa-solid fa-lock text-indigo-500'></i> Keamanan</h3>
+              <button class='w-full py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold' onclick='lockApp()' type='button'>Kunci / Keluar dari HP ini</button>
+            </div>
+            <div class='bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-2 shadow-sm'>
+              <h3 class='font-bold text-sm flex items-center gap-2'><i class='fa-solid fa-image text-indigo-500'></i> Kualitas Foto Upload</h3>
+              <select class='w-full text-xs bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-2' id='cfgPhotoQuality' onchange='setPhotoQuality(this.value)'><option value='asli'>Asli (tanpa kompres)</option><option value='tajam'>Tajam (kompres ringan)</option><option value='hemat'>Hemat kuota (buram untuk tulisan)</option></select>
+              <p class='text-[11px] text-slate-400'>Pilihan bawaan di HP ini. Tetap bisa diganti setiap kali upload. Foto asli lebih jelas, tetapi lebih lama terkirim.</p>
+            </div>
+            <div class='bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-3.5 shadow-sm'>
+              <h3 class='font-bold text-sm flex items-center gap-2'><i class='fa-brands fa-whatsapp text-emerald-500'></i> Template Tagihan WA</h3>
+              <div class='space-y-2'>
+                <div><label class='text-[11px] text-slate-400'>Info Rekening Bank</label><input class='w-full text-xs bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-2 mt-0.5' id='cfgBankInfo' type='text'></div>
+                <div><label class='text-[11px] text-slate-400'>Link Gambar QRIS</label><input class='w-full text-xs bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-2 mt-0.5' id='cfgQrisUrl' type='text'></div>
+                <div><label class='text-[11px] text-slate-400'>Format Pesan WA</label><textarea class='w-full text-xs bg-slate-100 dark:bg-slate-800 rounded-xl p-3 font-mono mt-0.5' id='cfgWaTemplate' rows='6'></textarea></div>
+              </div>
+              <button class='w-full py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-bold' onclick='saveSettingsConfig()'>Simpan Pengaturan</button>
+            </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- BOTTOM NAVIGATION MOBILE -->
+  <nav class='md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800'>
+    <div class='max-w-md mx-auto grid grid-cols-5 py-1.5'>
+      <button class='flex flex-col items-center py-1 text-indigo-600 dark:text-indigo-400' id='nav-today' onclick='switchTab(&apos;today&apos;)'><i class='fa-solid fa-calendar-day text-base'></i><span class='text-[10px] font-semibold mt-0.5'>Hari Ini</span></button>
+      <button class='flex flex-col items-center py-1 text-slate-400' id='nav-schedule' onclick='switchTab(&apos;schedule&apos;)'><i class='fa-solid fa-calendar-days text-base'></i><span class='text-[10px] font-semibold mt-0.5'>Jadwal &amp; Les</span></button>
+      <button class='flex flex-col items-center py-1 text-slate-400' id='nav-jurnal' onclick='switchTab(&apos;jurnal&apos;)'><span class='relative'><i class='fa-solid fa-book text-base'></i><span class='hidden absolute -top-1.5 -right-3 min-w-[16px] h-4 px-1 rounded-full bg-rose-600 text-white text-[9px] font-bold leading-4 text-center' id='jurnalBadge'></span></span><span class='text-[10px] font-semibold mt-0.5'>Jurnal</span></button>
+      <button class='flex flex-col items-center py-1 text-slate-400' id='nav-catatan' onclick='switchTab(&apos;catatan&apos;)'><i class='fa-solid fa-note-sticky text-base'></i><span class='text-[10px] font-semibold mt-0.5'>Catatan</span></button>
+      <button class='flex flex-col items-center py-1 text-slate-400' id='nav-settings' onclick='switchTab(&apos;settings&apos;)'><i class='fa-solid fa-sliders text-base'></i><span class='text-[10px] font-semibold mt-0.5'>Pengaturan</span></button>
+    </div>
+  </nav>
+
+  <!-- MODALS -->
+  <div class='fixed inset-0 z-50 bg-black/60 hidden flex items-center justify-center p-4' id='modalUploadRef'>
+    <div class='bg-white dark:bg-slate-900 w-full max-w-md rounded-2xl p-5 space-y-3 shadow-xl'>
+      <div class='flex justify-between items-center'><h3 class='font-bold text-sm'>Upload Gambar Referensi</h3><button onclick='closeModal(&apos;modalUploadRef&apos;)'><i class='fa-solid fa-xmark'></i></button></div>
+      <div><label class='text-[11px] text-slate-400'>Kategori</label><select class='w-full text-xs bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-2 mt-1' id='refKategori'><option value='Jadwal Mengajar'>Jadwal Mengajar</option><option value='Jadwal Klinis'>Jadwal Klinis</option><option value='Jadwal BINSA'>Jadwal BINSA</option><option value='Kalender Pendidikan'>Kalender Pendidikan</option><option value='Lainnya'>Lainnya</option></select></div>
+      <div><label class='text-[11px] text-slate-400'>Judul</label><input class='w-full text-xs bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-2 mt-1' id='refJudul' placeholder='Contoh: Jadwal Semester Genap' type='text'></div>
+      <div><label class='text-[11px] text-slate-400'>Kualitas Foto</label><select class='w-full text-xs bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-2 mt-1' id='refQuality'><option value='asli'>Asli (tanpa kompres)</option><option value='tajam'>Tajam (kompres ringan)</option><option value='hemat'>Hemat kuota (buram untuk tulisan)</option></select></div>
+      <div><label class='text-[11px] text-slate-400'>File Gambar</label><input accept='image/*' class='w-full text-xs bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-2 mt-1' id='refImageInput' type='file'></div>
+      <button class='w-full py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-bold' id='btnSaveRef' onclick='saveReferensiGambar()'>Simpan</button>
+    </div>
+  </div>
+
+  <div class='fixed inset-0 z-50 bg-black/60 hidden flex items-center justify-center p-4' id='modalCatatan'>
+    <div class='bg-white dark:bg-slate-900 w-full max-w-md rounded-2xl p-5 space-y-3 shadow-xl max-h-[90vh] overflow-y-auto'>
+      <div class='flex justify-between items-center'><h3 class='font-bold text-sm'>Catatan / Pengumuman</h3><button onclick='closeModal(&apos;modalCatatan&apos;)'><i class='fa-solid fa-xmark'></i></button></div>
+      <input id='catId' type='hidden'>
+      <div class='grid grid-cols-2 gap-2'>
+        <div><label class='text-[11px] text-slate-400'>Kategori</label><select class='w-full text-xs bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-2 mt-1' id='catKategori'><option value='Rapat'>Rapat / Dinas</option><option value='Pengumuman'>Pengumuman</option><option value='Penting'>Penting</option><option value='Catatan Bebas'>Bebas</option></select></div>
+        <div><label class='text-[11px] text-slate-400'>Tanggal</label><input class='w-full text-xs bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-2 mt-1' id='catTanggal' type='date'></div>
+      </div>
+      <div><label class='text-[11px] text-slate-400'>Judul</label><input class='w-full text-xs bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-2 mt-1' id='catJudul' placeholder='Judul catatan' type='text'></div>
+      <div><label class='text-[11px] text-slate-400'>Isi</label><textarea class='w-full text-xs bg-slate-100 dark:bg-slate-800 rounded-xl p-3 mt-1' id='catIsi' placeholder='Isi catatan...' rows='4'></textarea></div>
+      <div><label class='text-[11px] text-slate-400'>Kualitas Foto</label><select class='w-full text-xs bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-2 mt-1' id='catQuality'><option value='asli'>Asli (tanpa kompres)</option><option value='tajam'>Tajam (kompres ringan)</option><option value='hemat'>Hemat kuota (buram untuk tulisan)</option></select></div>
+      <div><label class='text-[11px] text-slate-400'>Lampiran Foto (Opsional)</label><input accept='image/*' class='w-full text-xs bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-2 mt-1' id='catImageInput' onchange='handleCatatanPhotoSelected(event)' type='file'><div class='mt-2' id='catPhotoPreview'></div></div>
+      <div class='flex items-center gap-2 pt-1'><input class='rounded text-indigo-600' id='catPinned' type='checkbox'><label class='text-xs font-semibold' for='catPinned'>Sematkan di atas (Pin)</label></div>
+      <button class='w-full py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-bold' id='btnSaveCat' onclick='saveCatatanRapat()'>Simpan</button>
+    </div>
+  </div>
+
+  <div class='fixed inset-0 z-50 bg-black hidden' id='modalLightbox' style='z-index:60'>
+    <div class='absolute inset-0 flex items-center justify-center overflow-hidden select-none' id='lightboxStage' style='touch-action:none'>
+      <img alt='Foto' draggable='false' id='lightboxImg' src='' style='flex:none;max-width:none;max-height:none'>
+    </div>
+    <p class='absolute top-5 left-4 text-white text-xs bg-black/60 rounded px-2 py-1 pointer-events-none' id='lightboxInfo'></p>
+    <button aria-label='Tutup' class='w-12 h-12 rounded-full bg-black/60 border border-white/40 text-white text-lg flex items-center justify-center' type='button' onclick='closeLightbox()' style='position:absolute;top:12px;right:12px'><i class='fa-solid fa-xmark'></i></button>
+    <div class='absolute bottom-6 inset-x-0 flex justify-center gap-4'>
+      <button aria-label='Perkecil' class='w-12 h-12 rounded-full bg-black/60 border border-white/40 text-white text-lg flex items-center justify-center' type='button' onclick='zoomStep(1/1.5)'><i class='fa-solid fa-magnifying-glass-minus'></i></button>
+      <button aria-label='Pas layar' class='w-12 h-12 rounded-full bg-black/60 border border-white/40 text-white text-lg flex items-center justify-center' type='button' onclick='resetZoom()'><i class='fa-solid fa-expand'></i></button>
+      <button aria-label='Perbesar' class='w-12 h-12 rounded-full bg-black/60 border border-white/40 text-white text-lg flex items-center justify-center' type='button' onclick='zoomStep(1.5)'><i class='fa-solid fa-magnifying-glass-plus'></i></button>
+    </div>
+  </div>
+
+  <div class='fixed inset-0 z-50 bg-black/60 hidden flex items-center justify-center p-4' id='modalPreset'>
+    <div class='bg-white dark:bg-slate-900 w-full max-w-md rounded-2xl p-5 space-y-3 shadow-xl max-h-[90vh] overflow-y-auto'>
+      <div class='flex justify-between items-center'><h3 class='font-bold text-sm'>Buat Preset Baru</h3><button onclick='closeModal(&apos;modalPreset&apos;)' type='button'><i class='fa-solid fa-xmark'></i></button></div>
+      <div><label class='text-[11px] text-slate-400'>Nama Preset</label><input class='w-full text-xs bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-2 mt-1' id='npName' placeholder='Contoh: Senin Tanpa Upacara' type='text'></div>
+      <div><label class='text-[11px] text-slate-400'>Salin dari preset</label><select class='w-full text-xs bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-2 mt-1' id='npBase' onchange='renderNewPresetPreview()'></select></div>
+      <div class='grid grid-cols-2 gap-2'>
+        <div><label class='text-[11px] text-slate-400'>Arah geser</label><select class='w-full text-xs bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-2 mt-1' id='npDir' onchange='renderNewPresetPreview()'><option value='-1'>Majukan (lebih awal)</option><option value='1'>Mundurkan (lebih lambat)</option></select></div>
+        <div><label class='text-[11px] text-slate-400'>Mulai dari</label><select class='w-full text-xs bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-2 mt-1' id='npFrom' onchange='renderNewPresetPreview()'></select></div>
+      </div>
+      <div><label class='text-[11px] text-slate-400'>Berapa menit</label><input class='w-full text-xs bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-2 mt-1' id='npMin' min='0' oninput='renderNewPresetPreview()' type='number'>
+        <div class='flex flex-wrap gap-1.5 mt-2' id='npChips'></div>
+      </div>
+      <div class='text-xs rounded-xl bg-slate-50 dark:bg-slate-800/60 p-3 space-y-1' id='npPreview'></div>
+      <button class='w-full py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-bold' onclick='saveNewPreset()' type='button'>Simpan Preset Baru</button>
+    </div>
+  </div>
+
+  <div class='fixed inset-0 z-50 bg-black/60 hidden flex items-end sm:items-center justify-center p-0 sm:p-4' id='modalJurnal'>
+    <div class='bg-white dark:bg-slate-900 w-full max-w-md rounded-t-3xl sm:rounded-2xl p-5 space-y-3 max-h-[92vh] overflow-y-auto shadow-xl'>
+      <div class='flex justify-between items-center'><h3 class='font-bold text-sm' id='modalJurnalTitle'>Jurnal &amp; Dokumentasi Kelas</h3><button onclick='closeModal(&apos;modalJurnal&apos;)'><i class='fa-solid fa-xmark'></i></button></div>
+      <input id='jurnalKategori' type='hidden'><input id='jurnalEditId' type='hidden'><input class='w-full text-xs font-bold bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-2' id='jurnalKelas' readonly='readonly' type='text'><input class='w-full text-xs bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-2' id='jurnalTanggal' type='date'><input class='w-full text-xs bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-2' id='jurnalMateri' placeholder='Materi' type='text'><input class='w-full text-xs bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-2' id='jurnalPr' placeholder='Catatan PR' type='text'><div><label class='text-[11px] text-slate-400'>Kualitas Foto</label><select class='w-full text-xs bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-2 mt-1' id='jurQuality'><option value='asli'>Asli (tanpa kompres)</option><option value='tajam'>Tajam (kompres ringan)</option><option value='hemat'>Hemat kuota (buram untuk tulisan)</option></select></div>
+      <input accept='image/*' class='w-full text-xs bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-2' id='jurnalPhotoInput' multiple='multiple' onchange='handleJurnalPhotosSelected(event)' type='file'><div class='grid grid-cols-4 gap-2' id='jurnalPhotoPreview'></div><button class='w-full py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-bold' id='btnSaveJur' onclick='saveJurnalSekolah()'>Simpan</button><button class='hidden w-full py-2.5 rounded-xl bg-rose-500/10 text-rose-500 text-xs font-bold' id='btnDeleteJur' onclick='deleteJurnal()' type='button'>Hapus Jurnal</button><div class='space-y-1.5' id='historiJurnalContainer'></div>
+    </div>
+  </div>
+
+  <!-- MODAL CATAT / EDIT SESI LES -->
+  <div class='fixed inset-0 z-50 bg-black/60 hidden flex items-end sm:items-center justify-center p-0 sm:p-4' id='modalLogLes'>
+    <div class='bg-white dark:bg-slate-900 w-full max-w-md rounded-t-3xl sm:rounded-2xl p-5 space-y-3 shadow-xl'>
+      <div class='flex justify-between items-center'><h3 class='font-bold text-sm' id='modalLogLesTitle'>Catat Sesi Les</h3><button onclick='closeModal(&apos;modalLogLes&apos;)'><i class='fa-solid fa-xmark'></i></button></div>
+      <input id='logEditId' type='hidden'>
+      <div><label class='text-[11px] text-slate-400'>Nama Siswa</label><select class='w-full text-xs bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-2 mt-0.5' id='logStudentId' onchange='onSelectLogStudent()'></select></div>
+      <div class='grid grid-cols-2 gap-2'>
+        <div><label class='text-[11px] text-slate-400'>Tanggal</label><input class='w-full text-xs bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-2 mt-0.5' id='logDate' type='date'></div>
+        <div><label class='text-[11px] text-slate-400'>Mode</label><select class='w-full text-xs bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-2 mt-0.5' id='logMode' onchange='onSelectLogStudent()'><option value='Offline'>Offline</option><option value='Online'>Online</option></select></div>
+      </div>
+      <div><label class='text-[11px] text-slate-400'>Tarif Sesi (Rp)</label><input class='w-full text-xs bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-2 mt-0.5' id='logFee' type='number'></div>
+      <div><label class='text-[11px] text-slate-400'>Materi Pembahasan</label><input class='w-full text-xs bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-2 mt-0.5' id='logTopic' placeholder='Contoh: Persamaan Linear' type='text'></div>
+      <button class='w-full py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-bold' onclick='saveLogLes()'>Simpan Sesi Les</button>
+    </div>
+  </div>
+
+  <!-- MODAL TAMBAH / EDIT JADWAL -->
+  <div class='fixed inset-0 z-50 bg-black/60 hidden flex items-center justify-center p-4' id='modalSchedule'>
+    <div class='bg-white dark:bg-slate-900 w-full max-w-md rounded-2xl p-5 space-y-3 shadow-xl max-h-[90vh] overflow-y-auto'>
+      <div class='flex justify-between items-center'><h3 class='font-bold text-sm' id='modalScheduleTitle'>Tambah / Edit Jadwal</h3><button onclick='closeModal(&apos;modalSchedule&apos;)'><i class='fa-solid fa-xmark'></i></button></div>
+      <input id='schedEditId' type='hidden'><input id='schedOldScope' type='hidden'>
+      <select class='w-full text-xs bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-2' id='schedScope' onchange='toggleSchedScopeFields()'><option value='RUTIN'>Rutin Mingguan</option><option value='KHUSUS'>Tanggal Khusus</option></select>
+      <select class='w-full text-xs bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-2' id='schedCategory' onchange='toggleSchedStudent()'><option value='Sekolah'>Sekolah</option><option value='Les'>Les</option><option value='Klinis'>Klinis</option><option value='BINSA'>BINSA</option><option value='Kegiatan'>Kegiatan</option></select>
+      <div class='hidden' id='fieldStudent'><label class='text-[11px] text-slate-400'>Siswa les</label><select class='w-full text-xs bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-2' id='schedStudent'></select></div>
+      <div id='fieldHariRutin'><select class='w-full text-xs bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-2' id='schedDay'><option value='Senin'>Senin</option><option value='Selasa'>Selasa</option><option value='Rabu'>Rabu</option><option value='Kamis'>Kamis</option><option value='Jumat'>Jumat</option><option value='Sabtu'>Sabtu</option><option value='Minggu'>Minggu</option></select></div>
+      <div class='hidden' id='fieldTanggalKhusus'><input class='w-full text-xs bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-2' id='schedDate' type='date'></div>
+      <input class='w-full text-xs bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-2' id='schedTitle' placeholder='Judul (misal: Matematika 7B)' type='text'>
+      <select class='w-full text-xs bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-2' id='schedTimeMode' onchange='toggleSchedTimeMode()'><option value='JP'>Berbasis JP (0 - 9)</option><option value='JAM'>Jam Dinding</option><option value='BINSA'>BINSA (14:30-15:40)</option></select>
+      <input class='w-full text-xs bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-2' id='schedLocation' placeholder='Lokasi / Ruang' type='text'>
+      <div class='grid grid-cols-2 gap-2 hidden' id='fieldJamManual'><input class='w-full text-xs bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-2' id='schedStartTime' type='time'><input class='w-full text-xs bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-2' id='schedEndTime' type='time'></div>
+      <div class='grid grid-cols-2 gap-2' id='fieldJpSelect'><input class='w-full text-xs bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-2' id='schedJpStart' max='9' min='0' placeholder='Dari JP (0-9)' type='number'><input class='w-full text-xs bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-2' id='schedJpEnd' max='9' min='0' placeholder='Sampai JP (0-9)' type='number'></div>
+      <input class='w-full text-xs bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-2' id='schedNotes' placeholder='Catatan' type='text'>
+      <div class='flex gap-2'>
+        <button class='hidden px-4 py-2.5 rounded-xl bg-rose-500/10 text-rose-500 text-xs font-bold' id='btnDeleteSchedule' onclick='deleteCurrentSchedule()'>Hapus</button>
+        <button class='flex-1 py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-bold' onclick='saveScheduleItem()'>Simpan Jadwal</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL PROFIL SISWA LES (TAMBAH / EDIT GERIGI) -->
+  <div class='fixed inset-0 z-50 bg-black/60 hidden flex items-center justify-center p-4' id='modalStudent'>
+    <div class='bg-white dark:bg-slate-900 w-full max-w-md rounded-2xl p-5 space-y-3 shadow-xl'>
+      <div class='flex justify-between items-center'><h3 class='font-bold text-sm' id='modalStudentTitle'>Profil Siswa Les</h3><button onclick='closeModal(&apos;modalStudent&apos;)'><i class='fa-solid fa-xmark'></i></button></div>
+      <input id='stuId' type='hidden'>
+      <div><label class='text-[11px] text-slate-400'>Nama Siswa</label><input class='w-full text-xs bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-2 mt-0.5' id='stuName' placeholder='Nama panggilan siswa' type='text'></div>
+      <div class='grid grid-cols-2 gap-2'>
+        <div><label class='text-[11px] text-slate-400'>Nama Orang Tua / Wali</label><input class='w-full text-xs bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-2 mt-0.5' id='stuParent' placeholder='Bapak/Ibu...' type='text'></div>
+        <div><label class='text-[11px] text-slate-400'>No. WhatsApp (628...)</label><input class='w-full text-xs bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-2 mt-0.5' id='stuWa' placeholder='628123456789' type='text'></div>
+      </div>
+      <div class='grid grid-cols-2 gap-2'>
+        <div><label class='text-[11px] text-slate-400'>Tarif Offline (Rp)</label><input class='w-full text-xs bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-2 mt-0.5' id='stuRateOffline' placeholder='120000' type='number'></div>
+        <div><label class='text-[11px] text-slate-400'>Tarif Online (Rp)</label><input class='w-full text-xs bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-2 mt-0.5' id='stuRateOnline' placeholder='100000' type='number'></div>
+      </div>
+      <div><label class='text-[11px] text-slate-400'>Mode Bawaan</label><select class='w-full text-xs bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-2 mt-0.5' id='stuDefaultMode'><option value='Offline'>Offline</option><option value='Online'>Online</option></select></div>
+      <button class='w-full py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-bold' onclick='saveStudent()'>Simpan Data Siswa</button>
+    </div>
+  </div>
+
+  <div class='fixed inset-0 z-50 bg-black/70 hidden flex items-center justify-center p-4' id='modalQris'>
+    <div class='bg-white dark:bg-slate-900 w-full max-w-xs rounded-2xl p-4 text-center space-y-3 shadow-xl'>
+      <div class='flex justify-between items-center'><h3 class='font-bold text-sm'>QRIS Pembayaran</h3><button onclick='closeModal(&apos;modalQris&apos;)'><i class='fa-solid fa-xmark'></i></button></div>
+      <img class='w-full rounded-xl mx-auto' id='qrisModalImg' src=''><p class='text-xs font-semibold' id='qrisBankLabel'></p>
+    </div>
+  </div>
+
+  <div class='fixed inset-0 z-50 bg-black/60 hidden flex items-center justify-center p-4' id='modalReminder'>
+    <div class='bg-white dark:bg-slate-900 w-full max-w-md rounded-2xl p-5 space-y-3 shadow-xl max-h-[85vh] overflow-y-auto'>
+      <h3 class='font-bold text-sm'><i class='fa-solid fa-bell text-amber-500 mr-1'></i> Jurnal belum diisi</h3>
+      <div class='space-y-2' id='reminderList'></div>
+      <button class='w-full py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold' onclick='closeModal(&apos;modalReminder&apos;)' type='button'>Nanti</button>
+    </div>
+  </div>
+
+  <div class='fixed inset-0 hidden flex items-center justify-center p-6 bg-slate-100 dark:bg-slate-950' id='pinScreen' style='z-index:70'>
+    <form class='bg-white dark:bg-slate-900 w-full max-w-xs rounded-2xl p-6 space-y-3 shadow-xl text-center' onsubmit='submitPin(event)'>
+      <i class='fa-solid fa-lock text-indigo-500 text-2xl'></i>
+      <h3 class='font-bold text-sm'>Masukkan PIN</h3>
+      <input autocomplete='current-password' class='w-full text-center text-lg tracking-widest bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-2' id='pinInput' inputmode='numeric' type='password'>
+      <p class='text-xs text-rose-500 min-h-[16px]' id='pinError'></p>
+      <button class='w-full py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-bold' id='pinButton' type='submit'>Masuk</button>
+    </form>
+  </div>
+
+  <div class='fixed inset-0 bg-black/60 hidden flex items-center justify-center p-6' id='modalConfirm' style='z-index:65'>
+    <div class='bg-white dark:bg-slate-900 w-full max-w-xs rounded-2xl p-5 space-y-4 shadow-xl'>
+      <p class='text-sm font-semibold' id='confirmText'></p>
+      <div class='grid grid-cols-2 gap-4'>
+        <button class='py-3 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold' onclick='closeModal(&apos;modalConfirm&apos;)' type='button'>Batal</button>
+        <button class='py-3 rounded-xl bg-rose-600 text-white text-xs font-bold' id='confirmYes' type='button'>Ya, lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  
+    // =========================================================================
+    // 1. KONFIGURASI API GOOGLE APPS SCRIPT (TEMPEL URL /exec ANDA DI SINI)
+    // =========================================================================
+    const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbx32z9xY1QCujLq_FLDJNBDKz0DtEVtGoUdZw3aT9WESxdtZ9vb1Wvfk7BF5QBWljbn7A/exec';
+
+    const CACHE_KEY = 'TEACHMATE_PRO_CACHE_V52';
+    const OFFLINE_QUEUE_KEY = 'TEACHMATE_OFFLINE_QUEUE_V52';
+    const DAILY_PRESET_KEY = 'TEACHMATE_DAILY_PRESET_MAP_V52';
+    const DEFAULT_WA_TEMPLATE = "Assalamu'alaikum Bapak/Ibu {nama_ortu},\n\nBerikut rekap pertemuan les Matematika ananda *{nama_siswa}*:\n\n{rincian_sesi}\n\n*Total Pertemuan:* {jumlah_sesi} Sesi\n*Total Biaya:* {total_biaya}\n\nPembayaran dapat ditransfer melalui:\n*{rekening}*\n{qris}\n\nTerima kasih banyak Bapak/Ibu.";
+
+    // MASTER PRESET JP (0 - 9) + ISTIRAHAT PATEN
+    const DEFAULT_PRESETS = {
+      'REGULER_SEN_KAM': {
+        name: 'Normal (Senin-Kamis)',
+        slots: {
+          '0': ['06:15','06:55'], '1': ['07:30','08:10'], '2': ['08:10','08:50'],
+          '3': ['08:50','09:30'], '4': ['09:50','10:30'], '5': ['10:30','11:10'],
+          '6': ['11:10','11:50'], '7': ['12:20','13:00'], '8': ['13:00','13:40'],
+          '9': ['13:40','14:20']
+        },
+        breaks: [
+          { afterJp: 3, start: '09:30', end: '09:50', title: 'Istirahat (Salat Duha)', location: 'Masjid/Kelas' },
+          { afterJp: 6, start: '11:50', end: '12:20', title: 'Istirahat / Ishoma', location: 'Masjid / Kantin' }
+        ]
+      },
+      'REGULER_JUMAT': {
+        name: 'Normal (Jumat)',
+        slots: {
+          '0': ['06:15','06:55'], '1': ['07:30','08:05'], '2': ['08:05','08:40'],
+          '3': ['08:40','09:15'], '4': ['09:35','10:10'], '5': ['10:10','10:45'],
+          '6': ['10:45','11:20'], '7': ['12:30','13:00'], '8': ['13:00','13:35'],
+          '9': ['13:35','14:10']
+        },
+        breaks: [
+          { afterJp: 3, start: '09:15', end: '09:35', title: 'Istirahat (Salat Duha)', location: 'Masjid/Kelas' },
+          { afterJp: 6, start: '11:20', end: '12:30', title: 'Istirahat / Jumatan', location: 'Masjid Sekolah' }
+        ]
+      },
+      'HARI_PAHLAWAN': {
+        name: 'Hari Pahlawan / Upacara',
+        slots: {
+          '0': ['06:15','06:55'], '1': ['07:40','08:20'], '2': ['08:20','09:00'],
+          '3': ['09:00','09:40'], '4': ['10:00','10:40'], '5': ['10:40','11:20'],
+          '6': ['11:20','12:00'], '7': ['12:30','13:10'], '8': ['13:10','13:45'],
+          '9': ['13:45','14:20']
+        },
+        breaks: [
+          { afterJp: 3, start: '09:40', end: '10:00', title: 'Istirahat (Salat Duha)', location: 'Masjid/Kelas' },
+          { afterJp: 6, start: '12:00', end: '12:30', title: 'Istirahat / Ishoma', location: 'Masjid / Kantin' }
+        ]
+      }
+    };
+
+    let appState = { jadwalRutin: [], agendaKhusus: [], siswaLes: [], logLes: [], jurnalSekolah: [], referensiGambar: [], catatanRapat: [], config: {} };
+    let offlineQueue = [];
+    let dailyPresetMap = {};
+    let currentSelectedDate = getTodayStr();
+    let stagedJurnalPhotos = [];
+    let stagedCatatanPhoto = '';
+    let stagedCatatanFile = null;
+    let isSavingPhoto = false;
+    let flushPromise = null;
+    let needsRefreshAfterUpload = false;
+    let lastSyncError = '';
+    let queueReady = Promise.resolve();
+    const TOKEN_KEY = 'TEACHMATE_TOKEN';
+    const PIN_ACTIVE_KEY = 'TEACHMATE_PIN_ACTIVE';
+    let reminderShown = false;
+    let hiddenSince = 0;
+    const PHOTO_QUALITY_KEY = 'TEACHMATE_PHOTO_QUALITY';
+    const SHEET_STATE_KEYS = { Jadwal_Rutin: 'jadwalRutin', Agenda_Khusus: 'agendaKhusus', Siswa_Les: 'siswaLes', Log_Les: 'logLes', Jurnal_Sekolah: 'jurnalSekolah', Referensi_Gambar: 'referensiGambar', Catatan_Rapat: 'catatanRapat' };
+    let lastRenderedMinute = -1;
+    const DAYS_ID = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+
+    function initApp() {
+      loadCacheState();
+      document.getElementById('selectedDateInput').value = currentSelectedDate;
+      document.getElementById('slotCheckDate').value = currentSelectedDate;
+      document.getElementById('csvFilterMonth').value = currentSelectedDate.slice(0, 7);
+      updateHeaderClock();
+      
+      renderAll();
+      initLightboxGestures();
+      if (readStore(PIN_ACTIVE_KEY) && !readStore(TOKEN_KEY)) showPinScreen('');
+      document.addEventListener('visibilitychange', function() {
+        if (document.hidden) { hiddenSince = Date.now(); return; }
+        if (hiddenSince && Date.now() - hiddenSince > 30 * 60 * 1000) { reminderShown = false; maybeShowReminder(); }
+      });
+
+      queueReady = loadQueue();
+      queueReady.then(function() {
+        applyPendingChanges();
+        renderAll();
+        updateOfflineQueueUI();
+        if (navigator.onLine) {
+          flushOfflineQueue().then(function() { pullFromCloud(true); });
+        } else {
+          setCloudStatusUI('offline');
+          maybeShowReminder();
+        }
+      });
+
+      window.addEventListener('online', function() {
+        flushOfflineQueue().then(function() { pullFromCloud(true); });
+      });
+      window.addEventListener('resize', applyZoom);
+      window.addEventListener('offline', function() {
+        setCloudStatusUI('offline');
+      });
+
+      setInterval(updateHeaderClock, 1000);
+    }
+
+    if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', initApp); } else { initApp(); }
+
+    function updateHeaderClock() {
+      const now = new Date();
+      const timeStr = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0') + ':' + String(now.getSeconds()).padStart(2, '0');
+      document.getElementById('liveClockHeader').textContent = timeStr;
+      document.getElementById('liveClockSidebar').textContent = timeStr;
+
+      // Perbarui hitung mundur sisa waktu & progress bar secara otomatis setiap berganti menit
+      if (now.getMinutes() !== lastRenderedMinute) {
+        lastRenderedMinute = now.getMinutes();
+        if (currentSelectedDate === getTodayStr()) {
+          renderTodayDashboard();
+        }
+      }
+    }
+
+    function getTodayStr() {
+      const d = new Date();
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    }
+
+    function loadCacheState() {
+      const raw = window.localStorage.getItem(CACHE_KEY);
+      if (raw) { try { appState = JSON.parse(raw); } catch (e) {} }
+      if (!appState.referensiGambar) appState.referensiGambar = [];
+      if (!appState.catatanRapat) appState.catatanRapat = [];
+      if (!appState.config) appState.config = {};
+      if (!appState.config.wa_template) appState.config.wa_template = DEFAULT_WA_TEMPLATE;
+
+      const rawMap = window.localStorage.getItem(DAILY_PRESET_KEY);
+      if (rawMap) { try { dailyPresetMap = JSON.parse(rawMap) || {}; } catch (e) {} }
+    }
+
+    // Antrean disimpan di IndexedDB karena foto asli terlalu besar untuk localStorage
+    function openQueueDb() {
+      return new Promise(function(resolve, reject) {
+        const req = window.indexedDB.open('teachmate_db', 1);
+        req.onupgradeneeded = function() { req.result.createObjectStore('kv'); };
+        req.onsuccess = function() { resolve(req.result); };
+        req.onerror = function() { reject(req.error); };
+      });
+    }
+
+    function idbQueue(mode, value) {
+      return openQueueDb().then(function(db) {
+        return new Promise(function(resolve, reject) {
+          const tx = db.transaction('kv', mode);
+          const store = tx.objectStore('kv');
+          const req = mode === 'readonly' ? store.get('queue') : store.put(value, 'queue');
+          tx.oncomplete = function() { db.close(); resolve(req.result); };
+          tx.onerror = tx.onabort = function() { db.close(); reject(tx.error); };
+        });
+      });
+    }
+
+    function loadQueue() {
+      let legacy = [];
+      try { legacy = JSON.parse(window.localStorage.getItem(OFFLINE_QUEUE_KEY)) || []; } catch (e) {}
+      return idbQueue('readonly').catch(function() { return []; }).then(function(stored) {
+        offlineQueue = (stored || []).concat(legacy, offlineQueue);
+        if (!legacy.length) return;
+        return idbQueue('readwrite', offlineQueue).then(function() { window.localStorage.removeItem(OFFLINE_QUEUE_KEY); }).catch(function() {});
+      });
+    }
+
+    function saveQueue() {
+      return queueReady.then(function() {
+        return idbQueue('readwrite', offlineQueue).then(function() {
+          window.localStorage.removeItem(OFFLINE_QUEUE_KEY);
+        });
+      }).catch(function() {
+        try { window.localStorage.setItem(OFFLINE_QUEUE_KEY, JSON.stringify(offlineQueue)); }
+        catch (e) { alert('Memori HP penuh. Jangan tutup aplikasi sampai sinkronisasi selesai.'); }
+      });
+    }
+
+    function writeCache() {
+      function strip(limit) {
+        return JSON.stringify(appState, function(k, v) {
+          return (typeof v === 'string' && v.length > limit && v.indexOf('data:image/') === 0) ? '' : v;
+        });
+      }
+      try { window.localStorage.setItem(CACHE_KEY, strip(500000)); }
+      catch (e) { try { window.localStorage.setItem(CACHE_KEY, strip(0)); } catch (e2) {} }
+    }
+
+    function updateLocalCache() {
+      writeCache();
+      updateOfflineQueueUI();
+    }
+
+    // Perubahan yang belum terkirim tetap tampil, walau data cloud baru ditarik
+    function applyPendingChanges() {
+      offlineQueue.forEach(function(task) {
+        if (task.action === 'saveConfigBatch') {
+          appState.config = Object.assign({}, appState.config, task.configObj);
+          return;
+        }
+        if (task.action === 'markStudentLogsPaid') {
+          (appState.logLes || []).forEach(function(l) {
+            if (l.id_siswa === task.idSiswa && l.status_bayar !== 'Lunas') { l.status_bayar = 'Lunas'; l.tanggal_bayar = task.tanggalBayar; }
+          });
+          return;
+        }
+        if (task.sheetName === 'Config' && task.rowObj) { appState.config[task.rowObj.key] = task.rowObj.value; return; }
+        const key = SHEET_STATE_KEYS[task.sheetName];
+        if (!key) return;
+        const list = appState[key] || (appState[key] = []);
+        const targetId = task.action === 'deleteRowById' ? task.targetId : task.rowObj[task.idColName];
+        const idx = list.findIndex(function(r) { return String(r[task.idColName]) === String(targetId); });
+        if (task.action === 'deleteRowById') { if (idx > -1) list.splice(idx, 1); return; }
+        const row = Object.assign({}, task.rowObj);
+        if (row.foto_list && !row.foto_urls) row.foto_urls = row.foto_list.join(' | ');
+        if (idx > -1) list[idx] = row; else list.push(row);
+      });
+    }
+
+    function updateOfflineQueueUI() {
+      const infoEl = document.getElementById('offlineQueueInfo');
+      if (!infoEl) return;
+      if (offlineQueue.length > 0) {
+        infoEl.innerHTML = '<span class="text-amber-500 font-bold">' + offlineQueue.length + ' perubahan menunggu dikirim</span> ke Google Sheets.' + (lastSyncError ? '<br><span class="text-rose-500">Pesan server: ' + escHtml(lastSyncError) + '</span>' : '');
+      } else {
+        infoEl.textContent = 'Semua data lokal sudah tersinkron dengan Google Sheets.';
+      }
+    }
+
+    function setCloudStatusUI(state) {
+      const elMob = document.getElementById('syncStatusText');
+      const elDesk = document.getElementById('syncStatusDesktop');
+      const icon = document.getElementById('syncIcon');
+      if (state === 'saving') {
+        if (icon) icon.classList.add('fa-spin');
+        const h = '<span class="w-1.5 h-1.5 rounded-full bg-amber-500 live-dot"></span> Menyinkronkan...';
+        if (elMob) elMob.innerHTML = h; if (elDesk) elDesk.innerHTML = h;
+      } else if (state === 'offline') {
+        if (icon) icon.classList.remove('fa-spin');
+        const h = '<span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span> Mode Offline (' + offlineQueue.length + ' antrean)';
+        if (elMob) elMob.innerHTML = h; if (elDesk) elDesk.innerHTML = h;
+      } else {
+        if (icon) icon.classList.remove('fa-spin');
+        const h = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Cloud & Cache Siap';
+        if (elMob) elMob.innerHTML = h; if (elDesk) elDesk.innerHTML = h;
+      }
+    }
+
+    function readStore(k) { try { return window.localStorage.getItem(k) || ''; } catch (e) { return ''; } }
+
+    function apiPost(payload) {
+      return fetch(GAS_API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(Object.assign({}, payload, { token: readStore(TOKEN_KEY) }))
+      }).then(function(res) { return res.json(); });
+    }
+
+    function needsPin(json) { return !!json && (json.code === 'AUTH' || json.code === 'NO_PIN'); }
+
+    function showPinScreen(message) {
+      document.getElementById('pinError').textContent = message || '';
+      document.getElementById('pinScreen').classList.remove('hidden');
+    }
+
+    function handleAuthError(json) {
+      window.localStorage.removeItem(TOKEN_KEY);
+      window.localStorage.setItem(PIN_ACTIVE_KEY, '1');
+      showPinScreen(json.code === 'NO_PIN' ? json.error : '');
+      setCloudStatusUI('offline');
+    }
+
+    function submitPin(e) {
+      e.preventDefault();
+      const input = document.getElementById('pinInput');
+      const btn = document.getElementById('pinButton');
+      const err = document.getElementById('pinError');
+      if (!input.value) return;
+      if (!navigator.onLine) { err.textContent = 'Perlu internet untuk memeriksa PIN.'; return; }
+      btn.disabled = true;
+      err.textContent = 'Memeriksa...';
+      apiPost({ action: 'login', pin: input.value }).then(function(json) {
+        btn.disabled = false;
+        input.value = '';
+        if (!json.success) { err.textContent = json.error || 'Gagal masuk.'; return; }
+        window.localStorage.setItem(TOKEN_KEY, json.token);
+        err.textContent = '';
+        document.getElementById('pinScreen').classList.add('hidden');
+        flushOfflineQueue().then(function() { pullFromCloud(true); });
+      }).catch(function() {
+        btn.disabled = false;
+        err.textContent = 'Gagal terhubung ke server.';
+      });
+    }
+
+    function lockApp() {
+      if (!readStore(TOKEN_KEY)) { alert('PIN belum aktif di server.'); return; }
+      askConfirm('Kunci aplikasi di HP ini? Untuk masuk lagi perlu PIN dan internet.', function() {
+        window.localStorage.removeItem(TOKEN_KEY);
+        window.localStorage.removeItem(CACHE_KEY);
+        appState = { jadwalRutin: [], agendaKhusus: [], siswaLes: [], logLes: [], jurnalSekolah: [], referensiGambar: [], catatanRapat: [], config: { wa_template: DEFAULT_WA_TEMPLATE } };
+        applyPendingChanges();
+        renderAll();
+        showPinScreen('');
+      });
+    }
+
+    function pullFromCloud(isSilent) {
+      if (!GAS_API_URL || GAS_API_URL.indexOf('http') !== 0) return;
+      if (!navigator.onLine) {
+        setCloudStatusUI('offline');
+        if (!isSilent) alert('Anda sedang offline. Menampilkan data dari memori perangkat.');
+        return;
+      }
+
+      setCloudStatusUI('saving');
+      queueReady.then(function() { return apiPost({ action: 'getAllData' }); })
+        .then(function(json) {
+          // Backend lama (belum di-deploy ulang) hanya mengenal GET
+          if (json && !json.success && String(json.error).indexOf('Action POST tidak dikenal') === 0) {
+            return fetch(GAS_API_URL + '?action=getAllData').then(function(res) { return res.json(); });
+          }
+          return json;
+        })
+        .then(function(json) {
+          if (needsPin(json)) { handleAuthError(json); return; }
+          if (!json || !json.success || !json.data) throw new Error('gagal');
+          const data = json.data;
+          appState.jadwalRutin = data.jadwalRutin || [];
+          appState.agendaKhusus = data.agendaKhusus || [];
+          appState.siswaLes = data.siswaLes || [];
+          appState.logLes = data.logLes || [];
+          appState.jurnalSekolah = data.jurnalSekolah || [];
+          appState.referensiGambar = data.referensiGambar || [];
+          appState.catatanRapat = data.catatanRapat || [];
+          if (data.config) appState.config = Object.assign({}, appState.config, data.config);
+          applyPendingChanges();
+          updateLocalCache();
+          renderAll();
+          setCloudStatusUI('ok');
+          maybeShowReminder();
+          if (!isSilent) alert('Data berhasil disinkronkan dengan Google Sheets!');
+        })
+        .catch(function() {
+          setCloudStatusUI('offline');
+          if (!isSilent) alert('Gagal terhubung ke server, menggunakan data cache lokal.');
+        });
+    }
+
+    function sendApiPost(payloadObj) {
+      offlineQueue.push(payloadObj);
+      updateLocalCache();
+      return saveQueue().then(flushOfflineQueue);
+    }
+
+    // Hanya satu proses kirim yang boleh berjalan, agar antrean tidak terkirim ganda / terhapus
+    function flushOfflineQueue() {
+      if (flushPromise) return flushPromise;
+      flushPromise = queueReady.then(runQueue).then(function() {
+        flushPromise = null;
+        if (needsRefreshAfterUpload && offlineQueue.length === 0) {
+          needsRefreshAfterUpload = false;
+          setTimeout(function() { pullFromCloud(true); }, 0);
+        }
+      }, function() { flushPromise = null; setCloudStatusUI('offline'); });
+      return flushPromise;
+    }
+
+    function runQueue() {
+      if (!GAS_API_URL || GAS_API_URL.indexOf('http') !== 0) return;
+      if (!navigator.onLine || offlineQueue.length === 0) {
+        setCloudStatusUI(navigator.onLine ? 'ok' : 'offline');
+        return;
+      }
+
+      setCloudStatusUI('saving');
+      const currentTask = offlineQueue[0];
+      const body = JSON.stringify(currentTask);
+
+      return apiPost(currentTask)
+      .then(function(json) {
+        if (needsPin(json)) { handleAuthError(json); return; }
+        if (json && json.success) {
+          lastSyncError = '';
+          if (body.indexOf('data:image/') !== -1) needsRefreshAfterUpload = true;
+          offlineQueue.shift();
+          updateOfflineQueueUI();
+          return saveQueue().then(runQueue);
+        }
+        lastSyncError = (json && json.error) || 'Gagal menyimpan';
+        updateOfflineQueueUI();
+        setCloudStatusUI('offline');
+      })
+      .catch(function() {
+        setCloudStatusUI('offline');
+      });
+    }
+
+    function cloudUpsertRow(sheetName, idColName, rowObj) {
+      updateLocalCache();
+      sendApiPost({ action: 'upsertRow', sheetName: sheetName, idColName: idColName, rowObj: rowObj });
+    }
+
+    function cloudDeleteRow(sheetName, idColName, targetId) {
+      updateLocalCache();
+      sendApiPost({ action: 'deleteRowById', sheetName: sheetName, idColName: idColName, targetId: targetId });
+    }
+
+    // =========================================================================
+    // 2. JP-DRIVEN TIMELINE (JP 0 - 9) + AUTO-SPLIT MELINTASI ISTIRAHAT
+    // =========================================================================
+    function getPresets() {
+      try {
+        const parsed = JSON.parse(appState.config.presets_json || JSON.stringify(DEFAULT_PRESETS));
+        Object.keys(DEFAULT_PRESETS).forEach(function(k) {
+          if (parsed[k]) {
+            if (!parsed[k].breaks) parsed[k].breaks = DEFAULT_PRESETS[k].breaks;
+            delete parsed[k].slots['10']; // Pastikan maksimal sampai JP 9
+          }
+        });
+        return (parsed && parsed['REGULER_SEN_KAM']) ? parsed : DEFAULT_PRESETS;
+      } catch (e) {
+        return DEFAULT_PRESETS;
+      }
+    }
+
+    function getDayName(dateStr) {
+      const p = String(dateStr).split('-').map(Number);
+      if (p.length !== 3) return '';
+      return DAYS_ID[new Date(p[0], p[1]-1, p[2]).getDay()] || '';
+    }
+
+    function getActivePresetKeyForDate(dateStr) {
+      if (dailyPresetMap[dateStr]) return dailyPresetMap[dateStr];
+      return getDayName(dateStr) === 'Jumat' ? 'REGULER_JUMAT' : 'REGULER_SEN_KAM';
+    }
+
+    function timeToMin(t) {
+      if (!t) return 0;
+      const p = String(t).split(':').map(Number);
+      return (p[0]||0)*60 + (p[1]||0);
+    }
+
+    function minToTime(m) {
+      return String(Math.floor(m/60)).padStart(2,'0') + ':' + String(m%60).padStart(2,'0');
+    }
+
+    function escAttr(str) {
+      return String(str || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '&quot;');
+    }
+
+    // Angka 0 adalah JP yang sah, jadi jangan dianggap kosong
+    function numOr(v, fallback) {
+      return (v === '' || v === null || v === undefined || isNaN(Number(v))) ? fallback : Number(v);
+    }
+
+    function getSchedulesForDate(dateStr) {
+      const dayName = getDayName(dateStr);
+      const presets = getPresets();
+      const activeKey = getActivePresetKeyForDate(dateStr);
+      const activePreset = presets[activeKey] || presets['REGULER_SEN_KAM'];
+      const slots = activePreset.slots || {};
+      const breakGaps = activePreset.breaks || [];
+
+      const rawItems = [];
+      (appState.jadwalRutin || []).forEach(function(j) {
+        if (j.hari === dayName) rawItems.push(Object.assign({}, j, { source: 'RUTIN' }));
+      });
+      (appState.agendaKhusus || []).forEach(function(a) {
+        if (a.tanggal === dateStr) rawItems.push(Object.assign({}, a, { source: 'KHUSUS' }));
+      });
+
+      const items = [];
+
+      // Proses setiap jadwal: jika berbasis JP dan melintasi istirahat, otomatis dipecah per blok JP
+      rawItems.forEach(function(item) {
+        if (item.mode_waktu === 'JP') {
+          const jpStart = Math.max(0, Math.min(9, numOr(item.jp_mulai, 1)));
+          const jpEnd = Math.max(jpStart, Math.min(9, numOr(item.jp_selesai, jpStart)));
+
+          // Kumpulkan batas potong istirahat (misal afterJp: 3 dan afterJp: 6)
+          const splitPoints = breakGaps.map(function(b) {
+            if (b.afterJp !== undefined) return Number(b.afterJp);
+            // Fallback jika preset lama belum punya afterJp: cari JP sebelum jam istirahat
+            const bStartMin = timeToMin(b.start);
+            let foundJp = -1;
+            for (let j = 0; j <= 9; j++) {
+              if (slots[String(j)] && timeToMin(slots[String(j)][1]) <= bStartMin) foundJp = j;
+            }
+            return foundJp;
+          }).filter(function(p) { return p >= 0; });
+
+          // Pecah rentang [jpStart .. jpEnd] menjadi segmen-segmen yang tidak melintasi break
+          const segments = [];
+          let curStart = jpStart;
+          for (let jp = jpStart; jp < jpEnd; jp++) {
+            if (splitPoints.indexOf(jp) !== -1) {
+              segments.push([curStart, jp]);
+              curStart = jp + 1;
+            }
+          }
+          segments.push([curStart, jpEnd]);
+
+          segments.forEach(function(seg, segIdx) {
+            const sStr = String(seg[0]);
+            const eStr = String(seg[1]);
+            const startTime = (slots[sStr] || ['07:30'])[0];
+            const endTime = (slots[eStr] || ['08:10'])[1];
+            const jpLabel = seg[0] === seg[1] ? 'JP ' + seg[0] : 'JP ' + seg[0] + '-' + seg[1];
+            const partSuffix = segments.length > 1 ? (segIdx === 0 ? ' • Sesi 1' : ' • Lanjutan') : '';
+
+            items.push(Object.assign({}, item, {
+              start: startTime,
+              end: endTime,
+              timeBadge: jpLabel + partSuffix,
+              isBreak: false
+            }));
+          });
+        } else if (item.mode_waktu === 'BINSA') {
+          items.push(Object.assign({}, item, { start: '14:30', end: '15:40', timeBadge: 'BINSA', isBreak: false }));
+        } else {
+          items.push(Object.assign({}, item, { start: item.jam_mulai || '07:00', end: item.jam_selesai || '07:30', timeBadge: 'Jam Tetap', isBreak: false }));
+        }
+      });
+
+      // Masukkan kartu Istirahat Paten dari Preset
+      breakGaps.forEach(function(g, idx) {
+        const durMins = timeToMin(g.end) - timeToMin(g.start);
+        items.push({
+          id: 'AUTO_BREAK_' + idx,
+          kategori: 'Istirahat',
+          mode_waktu: 'JAM',
+          judul: g.title,
+          lokasi: g.location,
+          catatan: durMins + ' Menit',
+          start: g.start,
+          end: g.end,
+          timeBadge: durMins + ' Menit',
+          isBreak: true
+        });
+      });
+
+      // Urutkan kronologis; jika jam sama, kartu Istirahat tampil lebih dulu sebelum sesi lanjutan
+      items.sort(function(a, b) {
+        const diff = timeToMin(a.start) - timeToMin(b.start);
+        if (diff !== 0) return diff;
+        if (a.isBreak && !b.isBreak) return -1;
+        if (!a.isBreak && b.isBreak) return 1;
+        return 0;
+      });
+
+      return items;
+    }
+
+    function renderAll() {
+      renderDailyPresetSelector();
+      renderTodayDashboard();
+      renderDesktopRightWidgets();
+      renderFreeSlots();
+      renderMasterScheduleList();
+      renderPresetEditorSelect();
+      renderLesTab();
+      renderSettingsTab();
+      renderReferensiGrid();
+      renderCatatanList();
+      renderJurnalTab();
+    }
+
+    function renderDailyPresetSelector() {
+      const sel = document.getElementById('dailyPresetSelect');
+      if (!sel) return;
+      const presets = getPresets();
+      const active = getActivePresetKeyForDate(currentSelectedDate);
+      sel.innerHTML = Object.keys(presets).map(function(k) {
+        return '<option value="'+k+'" '+(k===active?'selected="selected"':'')+'>'+presets[k].name+'</option>';
+      }).join('');
+    }
+
+    function onChangeDailyPreset(k) {
+      dailyPresetMap[currentSelectedDate] = k;
+      window.localStorage.setItem(DAILY_PRESET_KEY, JSON.stringify(dailyPresetMap));
+      renderTodayDashboard();
+      renderFreeSlots();
+    }
+
+    function buildLiveTimeLineHtml(nowStr, labelText) {
+      return '<div class="relative flex items-center py-1 my-1 select-none">' +
+        '<div class="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-bold shadow-sm z-10">' +
+          '<span class="w-1.5 h-1.5 rounded-full bg-white live-dot"></span>' +
+          '<span>' + nowStr + ' WIB</span>' +
+          (labelText ? '<span class="opacity-90">• ' + labelText + '</span>' : '') +
+        '</div>' +
+        '<div class="flex-1 h-[2px] bg-gradient-to-r from-rose-500 via-rose-500 to-transparent"></div>' +
+      '</div>';
+    }
+
+    function renderTodayDashboard() {
+      const dayName = getDayName(currentSelectedDate);
+      const dayLabelEl = document.getElementById('selectedDayLabel');
+      if (dayLabelEl) dayLabelEl.textContent = dayName + ', ' + formatDateIndo(currentSelectedDate);
+
+      const items = getSchedulesForDate(currentSelectedDate);
+      const hero = document.getElementById('heroNextCard');
+      const container = document.getElementById('timelineContainer');
+
+      const now = new Date();
+      const nowMins = now.getHours() * 60 + now.getMinutes();
+      const nowStr = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+      const isToday = currentSelectedDate === getTodayStr();
+
+      let nextItem = items[0];
+      if (isToday && items.length > 0) {
+        nextItem = items.find(function(it) { return timeToMin(it.end) > nowMins; }) || items[items.length - 1];
+      }
+
+      if (!nextItem) {
+        hero.innerHTML = '<div class="flex items-center justify-between"><div><span class="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-white/20 font-semibold">Hari Luang</span><h3 class="text-base font-bold mt-1">Tidak Ada Agenda</h3></div><i class="fa-solid fa-mug-hot text-3xl text-white/40"></i></div>';
+      } else {
+        const startM = timeToMin(nextItem.start);
+        const endM = timeToMin(nextItem.end);
+        const isOngoingHero = isToday && startM <= nowMins && endM > nowMins;
+        const statusLabel = isOngoingHero ? (nextItem.isBreak ? '☕ SEDANG ISTIRAHAT' : '🔴 SEDANG BERLANGSUNG') : 'AGENDA BERIKUTNYA';
+        
+        let countdownHeroHtml = '';
+        if (isOngoingHero) {
+          const remMins = endM - nowMins;
+          countdownHeroHtml = '<span class="text-[11px] font-bold bg-amber-400/20 text-amber-200 px-2 py-0.5 rounded-md"><i class="fa-solid fa-hourglass-half mr-1"></i>Sisa ' + remMins + ' mnt lagi</span>';
+        } else if (isToday && startM > nowMins) {
+          const waitM = startM - nowMins;
+          countdownHeroHtml = '<span class="text-[11px] font-semibold bg-white/15 px-2 py-0.5 rounded-md">Mulai dalam ' + waitM + ' mnt</span>';
+        }
+
+        hero.innerHTML = '<div class="flex justify-between items-start"><span class="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-white/20 font-bold">' + statusLabel + '</span><span class="text-xs font-semibold bg-black/20 px-2.5 py-0.5 rounded-lg">' + nextItem.start + ' - ' + nextItem.end + '</span></div>' +
+          '<h3 class="text-lg font-bold mt-2">' + nextItem.judul + '</h3>' +
+          '<div class="flex items-center justify-between gap-2 text-xs text-indigo-100 mt-1.5"><span><i class="fa-solid fa-location-dot mr-1"></i>' + (nextItem.lokasi || '-') + '</span>' + countdownHeroHtml + '</div>';
+      }
+
+      if (items.length === 0) {
+        renderMissingJurnal();
+        container.innerHTML = '<div class="text-center py-6 text-xs text-slate-400">Belum ada jadwal di hari ini.</div>';
+        return;
+      }
+
+      let timelineHtml = '';
+      let liveLineInserted = false;
+
+      items.forEach(function(item) {
+        const startMin = timeToMin(item.start);
+        const endMin = timeToMin(item.end);
+        const isOngoing = isToday && nowMins >= startMin && nowMins < endMin;
+        const isPast = isToday && nowMins >= endMin;
+
+        // Sisipkan garis merah penunjuk waktu sekarang jika berada di celah kosong sebelum agenda ini
+        if (isToday && !liveLineInserted && nowMins < startMin) {
+          const diffMins = startMin - nowMins;
+          const waitLabel = diffMins <= 90 ? diffMins + ' mnt menuju ' + item.judul : 'Waktu Sekarang';
+          timelineHtml += buildLiveTimeLineHtml(nowStr, waitLabel);
+          liveLineInserted = true;
+        }
+        if (isOngoing) liveLineInserted = true;
+
+        // Hitung sisa menit & persentase progress bar jika kartu sedang berlangsung
+        let activeCountdownBadge = '';
+        let activeProgressBar = '';
+        if (isOngoing) {
+          const totalDur = Math.max(1, endMin - startMin);
+          const elapsed = nowMins - startMin;
+          const remMins = endMin - nowMins;
+          const pct = Math.min(100, Math.max(4, Math.round((elapsed / totalDur) * 100)));
+          const badgeTone = remMins <= 10 ? 'bg-amber-500 text-white animate-pulse' : (item.isBreak ? 'bg-emerald-600 text-white' : 'bg-rose-600 text-white');
+          const barColor = item.isBreak ? 'bg-emerald-500' : 'bg-rose-500';
+
+          activeCountdownBadge = '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold ' + badgeTone + '"><i class="fa-solid fa-hourglass-half mr-1"></i>Sisa ' + remMins + ' mnt</span>';
+          activeProgressBar = '<div class="mt-2.5 pt-2 border-t border-slate-200/60 dark:border-slate-800/80">' +
+              '<div class="flex justify-between text-[10px] font-semibold text-slate-400 mb-1"><span>Berjalan ' + elapsed + ' mnt</span><span class="text-slate-600 dark:text-slate-300">Selesai ' + item.end + ' (' + remMins + ' mnt lagi)</span></div>' +
+              '<div class="w-full h-1.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden"><div class="h-full ' + barColor + ' rounded-full transition-all duration-500" style="width:' + pct + '%"></div></div>' +
+            '</div>';
+        }
+
+        // KARTU ISTIRAHAT PATEN
+        if (item.isBreak) {
+          const ongoingBreakGlow = isOngoing ? 'ring-2 ring-emerald-500 bg-emerald-500/10 shadow-md' : (isPast ? 'opacity-60 bg-slate-100/50 dark:bg-slate-900/40' : 'bg-slate-50 dark:bg-slate-900/60');
+          timelineHtml += '<div class="rounded-xl p-3 border border-emerald-500/30 border-l-4 border-l-emerald-500 ' + ongoingBreakGlow + ' select-none">' +
+              '<div class="flex items-center justify-between gap-2"><div class="flex items-center gap-2"><i class="fa-solid fa-mug-hot text-emerald-500 text-sm"></i><span class="font-bold text-xs text-slate-800 dark:text-slate-100">' + item.judul + '</span>' + activeCountdownBadge + '</div><span class="text-xs font-semibold px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 shrink-0">' + item.start + ' - ' + item.end + '</span></div>' +
+              '<p class="text-[11px] text-slate-400 mt-1 pl-6">' + item.lokasi + ' • ' + item.catatan + '</p>' +
+              activeProgressBar +
+            '</div>';
+          return;
+        }
+
+        // KARTU JADWAL MENGAJAR / LES
+        const catStyles = { 'Sekolah': 'border-l-4 border-l-indigo-500', 'Klinis': 'border-l-4 border-l-amber-500', 'BINSA': 'border-l-4 border-l-orange-500', 'Les': 'border-l-4 border-l-emerald-500', 'Kegiatan': 'border-l-4 border-l-sky-500' }[item.kategori] || 'border-l-4 border-l-slate-400';
+        const badgeColor = { 'Sekolah': 'bg-indigo-50 text-indigo-600', 'Klinis': 'bg-amber-50 text-amber-600', 'BINSA': 'bg-orange-50 text-orange-600', 'Les': 'bg-emerald-50 text-emerald-600', 'Kegiatan': 'bg-sky-50 text-sky-600' }[item.kategori] || 'bg-slate-100 text-slate-600';
+        
+        const lastJurnal = sortedJurnal((appState.jurnalSekolah || []).filter(function(j) { return normName(j.kelas) === normName(item.judul) && String(j.tanggal) <= currentSelectedDate; }))[0];
+        const lastJurnalHtml = (item.kategori !== 'Les' && lastJurnal) ? '<div class="mt-2.5 p-2 rounded-lg bg-slate-50 dark:bg-slate-800/70 text-[11px]"><span class="font-semibold text-indigo-600 dark:text-indigo-400"><i class="fa-solid fa-book-open mr-1"></i>Terakhir (' + formatDateShort(lastJurnal.tanggal) + '): ' + escHtml(lastJurnal.materi) + '</span></div>' : '';
+
+        const safeId = escAttr(item.id), safeSource = escAttr(item.source || 'RUTIN'), safeJudul = escAttr(item.judul), safeKat = escAttr(item.kategori);
+        const filled = findJurnal(currentSelectedDate, item.judul);
+        const overdue = !filled && needsJurnal(item) && (currentSelectedDate < getTodayStr() || (isToday && isPast));
+        let actionBtn;
+        if (item.kategori === 'Les') {
+          actionBtn = '<button onclick="openLogLesModal(\'' + escAttr(resolveStudentId(item)) + '\')" class="w-full mt-3 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold shadow-sm"><i class="fa-solid fa-check mr-1"></i>Selesai Les</button>';
+        } else {
+          const tone = filled ? 'bg-emerald-600/10 text-emerald-600 dark:text-emerald-400' : (overdue ? 'bg-amber-500 text-white' : 'bg-indigo-600/10 text-indigo-600 dark:text-indigo-300');
+          const text = filled ? '<i class="fa-solid fa-circle-check mr-1"></i>Jurnal terisi · Edit' : (overdue ? '<i class="fa-solid fa-bell mr-1"></i>Belum diisi · Isi Jurnal' : '<i class="fa-solid fa-camera mr-1"></i>Isi Jurnal');
+          actionBtn = '<button onclick="openJurnalModal(\'' + safeJudul + '\', \'' + safeKat + '\')" class="w-full mt-3 py-2.5 rounded-xl text-xs font-bold ' + tone + '">' + text + '</button>';
+        }
+
+        const cardGlow = isOngoing ? 'ring-2 ring-rose-500/80 bg-rose-50/15 dark:bg-slate-900 shadow-md' : (isPast ? 'opacity-65 bg-white/80 dark:bg-slate-900/70' : 'bg-white dark:bg-slate-900');
+
+        timelineHtml += '<div class="rounded-xl p-3.5 border border-slate-200/80 dark:border-slate-800 transition-all ' + catStyles + ' ' + cardGlow + '">' +
+            '<div class="flex items-center justify-between gap-2">' +
+              '<div class="flex items-center gap-1.5 flex-wrap"><span class="text-xs font-bold text-slate-900 dark:text-white">' + item.start + ' - ' + item.end + '</span><span class="px-2 py-0.5 rounded text-[10px] font-semibold ' + badgeColor + '">' + item.timeBadge + '</span>' + activeCountdownBadge + '</div>' +
+              '<button aria-label="Edit jadwal" onclick="openEditScheduleModal(\'' + safeId + '\', \'' + safeSource + '\')" class="w-9 h-9 shrink-0 rounded-lg text-slate-400 hover:text-indigo-500 text-sm"><i class="fa-solid fa-pen-to-square"></i></button>' +
+            '</div>' +
+            '<div class="mt-1"><h4 class="font-bold text-sm">' + item.judul + '</h4><p class="text-[11px] text-slate-500 dark:text-slate-400">' + (item.lokasi || '-') + '</p></div>' +
+            activeProgressBar +
+            lastJurnalHtml +
+            actionBtn +
+          '</div>';
+      });
+
+      if (isToday && !liveLineInserted) {
+        timelineHtml += buildLiveTimeLineHtml(nowStr, 'Seluruh agenda hari ini telah selesai');
+      }
+
+      container.innerHTML = timelineHtml;
+      renderMissingJurnal();
+    }
+
+    function renderDesktopRightWidgets() {
+      const unbilled = (appState.logLes||[]).filter(function(l) { return l.status_bayar !== 'Lunas'; });
+      const tot = unbilled.reduce(function(a,b) { return a + Number(b.nominal||0); }, 0);
+      document.getElementById('sideUnbilledCount').textContent = unbilled.length + ' Sesi';
+      document.getElementById('sideUnbilledTotal').textContent = formatRupiah(tot);
+      
+      document.getElementById('sideStudentQuickList').innerHTML = (appState.siswaLes||[]).map(function(stu) {
+        const u = unbilled.filter(function(l) { return l.id_siswa === stu.id_siswa; });
+        if (u.length === 0) return '';
+        return '<div class="flex justify-between items-center text-xs p-2 bg-slate-50 dark:bg-slate-800 rounded"><span><b>'+stu.nama_siswa+'</b> ('+u.length+')</span><button onclick="sendWhatsAppInvoice(\''+stu.id_siswa+'\')" class="px-2 py-1 bg-emerald-600 text-white rounded"><i class="fa-brands fa-whatsapp"></i> WA</button></div>';
+      }).join('');
+
+      document.getElementById('sideRecentJurnalList').innerHTML = sortedJurnal(appState.jurnalSekolah||[]).slice(0, 3).map(function(j) {
+        return '<div class="text-xs p-2 bg-slate-50 dark:bg-slate-800 rounded"><b>'+escHtml(j.kelas)+'</b>: '+escHtml(j.materi)+'</div>';
+      }).join('');
+    }
+
+    // =========================================================================
+    // 3. REKAP LES LENGKAP (CATAT PER SISWA, TOMBOL LUNAS, & GERIGI EDIT)
+    // =========================================================================
+    function renderLesTab() {
+      const unbilled = (appState.logLes||[]).filter(function(l) { return l.status_bayar !== 'Lunas'; });
+      const tot = unbilled.reduce(function(a,b) { return a + Number(b.nominal||0); }, 0);
+      document.getElementById('unbilledCount').textContent = unbilled.length + ' Sesi';
+      document.getElementById('unbilledTotal').textContent = formatRupiah(tot);
+
+      document.getElementById('studentCardsContainer').innerHTML = (appState.siswaLes||[]).map(function(stu) {
+        const uLogs = unbilled.filter(function(l) { return l.id_siswa === stu.id_siswa; });
+        const stuTotal = uLogs.reduce(function(a,b) { return a + Number(b.nominal||0); }, 0);
+        const safeStuId = escAttr(stu.id_siswa);
+        const safeStuName = escAttr(stu.nama_siswa);
+
+        const logsListHtml = uLogs.length > 0
+          ? '<div class="space-y-1.5 pt-2 border-t border-slate-100 dark:border-slate-800">' +
+              uLogs.map(function(lg) {
+                return '<div class="flex items-center justify-between text-[11px] bg-slate-50 dark:bg-slate-800/60 px-2.5 py-1.5 rounded-lg">' +
+                  '<div class="truncate pr-2"><span class="font-semibold text-slate-700 dark:text-slate-200">' + formatDateShort(lg.tanggal) + '</span> • <span class="text-slate-500">' + (lg.materi || 'Les') + '</span></div>' +
+                  '<div class="flex items-center gap-2 shrink-0">' +
+                    '<span class="font-semibold text-slate-600 dark:text-slate-300">' + formatRupiah(lg.nominal) + '</span>' +
+                    '<button onclick="openEditLogLesModal(\'' + escAttr(lg.id_log) + '\')" class="w-9 h-9 rounded-lg bg-indigo-500/10 text-indigo-500" title="Edit Sesi" aria-label="Edit Sesi"><i class="fa-solid fa-pen"></i></button>' +
+                    '<button onclick="deleteLogLes(\'' + escAttr(lg.id_log) + '\')" class="w-9 h-9 ml-2 rounded-lg bg-rose-500/10 text-rose-500" title="Hapus Sesi" aria-label="Hapus Sesi"><i class="fa-solid fa-trash"></i></button>' +
+                  '</div>' +
+                '</div>';
+              }).join('') +
+            '</div>'
+          : '<p class="text-[11px] text-slate-400 italic pt-1">Tidak ada tagihan tertunggak.</p>';
+
+        const paidBtnHtml = uLogs.length > 0
+          ? '<button onclick="markStudentPaid(\'' + safeStuId + '\', \'' + safeStuName + '\')" class="px-2.5 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold shadow-sm" title="Tandai Semua Lunas"><i class="fa-solid fa-check-double mr-1"></i>Lunas</button>'
+          : '';
+
+        return '<div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">' +
+          '<div class="flex justify-between items-start">' +
+            '<div>' +
+              '<h4 class="font-bold text-sm">' + stu.nama_siswa + '</h4>' +
+              '<p class="text-[11px] text-slate-400">Offline: ' + formatRupiah(stu.tarif_offline) + ' • Online: ' + formatRupiah(stu.tarif_online) + '</p>' +
+            '</div>' +
+            '<div class="flex items-center gap-1.5">' +
+              '<button onclick="openLogLesModal(\'' + safeStuId + '\')" class="px-2.5 py-1.5 rounded-lg bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-400 text-[11px] font-bold hover:bg-indigo-100 transition"><i class="fa-solid fa-plus mr-1"></i>Catat Sesi</button>' +
+              '<button onclick="openEditStudent(\'' + safeStuId + '\')" class="w-7 h-7 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-indigo-500 flex items-center justify-center" title="Pengaturan Siswa"><i class="fa-solid fa-gear text-xs"></i></button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800 flex flex-wrap justify-between items-center gap-2">' +
+            '<div><span class="text-[11px] text-slate-400 block">Belum Lunas: <b>' + uLogs.length + ' Sesi</b></span><span class="text-sm font-bold text-emerald-600 dark:text-emerald-400">' + formatRupiah(stuTotal) + '</span></div>' +
+            '<div class="flex items-center gap-1.5">' +
+              paidBtnHtml +
+              '<button onclick="sendWhatsAppInvoice(\'' + safeStuId + '\')" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold shadow-sm"><i class="fa-brands fa-whatsapp mr-1"></i>WA</button>' +
+            '</div>' +
+          '</div>' +
+          logsListHtml +
+        '</div>';
+      }).join('');
+    }
+
+    function studentOptions() {
+      return '<option value="">— pilih siswa —</option>' + (appState.siswaLes||[]).map(function(s) {
+        return '<option value="' + escHtml(s.id_siswa) + '">' + escHtml(s.nama_siswa) + '</option>';
+      }).join('');
+    }
+
+    // Tautan siswa yang terlanjur kosong dicocokkan dari nama di judul jadwal
+    function resolveStudentId(item) {
+      const students = appState.siswaLes || [];
+      if (item.id_siswa && students.some(function(s) { return s.id_siswa === item.id_siswa; })) return item.id_siswa;
+      const words = ' ' + String(item.judul || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ') + ' ';
+      const found = students.filter(function(s) {
+        const name = String(s.nama_siswa || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+        return name && words.indexOf(' ' + name + ' ') !== -1;
+      });
+      return found.length === 1 ? found[0].id_siswa : '';
+    }
+
+    function openLogLesModal(preStudentId) {
+      document.getElementById('modalLogLesTitle').textContent = 'Catat Sesi Les';
+      document.getElementById('logEditId').value = '';
+      const sel = document.getElementById('logStudentId');
+      sel.innerHTML = studentOptions();
+      sel.value = preStudentId || '';
+      document.getElementById('logFee').value = '';
+      document.getElementById('logMode').value = 'Offline';
+      document.getElementById('logDate').value = currentSelectedDate;
+      document.getElementById('logTopic').value = '';
+      
+      const stu = (appState.siswaLes||[]).find(function(s) { return s.id_siswa === sel.value; });
+      if (stu && stu.mode_default) document.getElementById('logMode').value = stu.mode_default;
+      onSelectLogStudent();
+      document.getElementById('modalLogLes').classList.remove('hidden');
+    }
+
+    function openEditLogLesModal(idLog) {
+      const lg = (appState.logLes||[]).find(function(l) { return l.id_log === idLog; });
+      if (!lg) return;
+      document.getElementById('modalLogLesTitle').textContent = 'Edit Sesi Les';
+      document.getElementById('logEditId').value = lg.id_log;
+      const sel = document.getElementById('logStudentId');
+      sel.innerHTML = studentOptions();
+      sel.value = lg.id_siswa;
+      document.getElementById('logDate').value = lg.tanggal;
+      document.getElementById('logMode').value = lg.mode || 'Offline';
+      document.getElementById('logFee').value = lg.nominal;
+      document.getElementById('logTopic').value = lg.materi || '';
+      document.getElementById('modalLogLes').classList.remove('hidden');
+    }
+
+    function onSelectLogStudent() {
+      const id = document.getElementById('logStudentId').value;
+      const mode = document.getElementById('logMode').value;
+      const stu = (appState.siswaLes||[]).find(function(s) { return s.id_siswa === id; });
+      if (stu) document.getElementById('logFee').value = mode === 'Online' ? stu.tarif_online : stu.tarif_offline;
+    }
+
+    function saveLogLes() {
+      const editId = document.getElementById('logEditId').value;
+      const stuId = document.getElementById('logStudentId').value;
+      const stu = (appState.siswaLes||[]).find(function(s) { return s.id_siswa === stuId; });
+      if (!stu) { alert('Pilih siswa dulu.'); return; }
+      const obj = {
+        id_log: editId || ('LOG-' + Date.now()),
+        tanggal: document.getElementById('logDate').value,
+        id_siswa: stuId,
+        nama_siswa: stu.nama_siswa || '',
+        mode: document.getElementById('logMode').value,
+        materi: document.getElementById('logTopic').value || 'Matematika',
+        nominal: Number(document.getElementById('logFee').value || 0),
+        status_bayar: 'Belum Lunas',
+        tanggal_bayar: ''
+      };
+      if (!appState.logLes) appState.logLes = [];
+      if (editId) {
+        const idx = appState.logLes.findIndex(function(l) { return l.id_log === editId; });
+        if (idx > -1) {
+          obj.status_bayar = appState.logLes[idx].status_bayar;
+          obj.tanggal_bayar = appState.logLes[idx].tanggal_bayar;
+          appState.logLes[idx] = obj;
+        }
+      } else {
+        appState.logLes.push(obj);
+      }
+      closeModal('modalLogLes');
+      renderLesTab();
+      renderDesktopRightWidgets();
+      cloudUpsertRow('Log_Les', 'id_log', obj);
+    }
+
+    function deleteLogLes(idLog) {
+      askConfirm('Hapus catatan sesi les ini?', function() {
+        appState.logLes = (appState.logLes||[]).filter(function(l) { return l.id_log !== idLog; });
+        renderLesTab();
+        renderDesktopRightWidgets();
+        cloudDeleteRow('Log_Les', 'id_log', idLog);
+      });
+    }
+
+    function markStudentPaid(idSiswa, namaSiswa) {
+      askConfirm('Tandai seluruh tagihan ' + namaSiswa + ' sudah LUNAS hari ini?', function() {
+        const today = getTodayStr();
+        (appState.logLes||[]).forEach(function(l) {
+          if (l.id_siswa === idSiswa && l.status_bayar !== 'Lunas') {
+            l.status_bayar = 'Lunas';
+            l.tanggal_bayar = today;
+          }
+        });
+        updateLocalCache();
+        renderLesTab();
+        renderDesktopRightWidgets();
+        sendApiPost({ action: 'markStudentLogsPaid', idSiswa: idSiswa, tanggalBayar: today });
+      });
+    }
+
+    function openStudentModal() {
+      document.getElementById('modalStudentTitle').textContent = 'Tambah Siswa Les Baru';
+      document.getElementById('stuId').value = '';
+      document.getElementById('stuName').value = '';
+      document.getElementById('stuParent').value = '';
+      document.getElementById('stuWa').value = '628';
+      document.getElementById('stuRateOffline').value = 120000;
+      document.getElementById('stuRateOnline').value = 100000;
+      document.getElementById('stuDefaultMode').value = 'Offline';
+      document.getElementById('modalStudent').classList.remove('hidden');
+    }
+
+    function openEditStudent(idSiswa) {
+      const stu = (appState.siswaLes||[]).find(function(s) { return s.id_siswa === idSiswa; });
+      if (!stu) return;
+      document.getElementById('modalStudentTitle').textContent = 'Edit Profil Siswa: ' + stu.nama_siswa;
+      document.getElementById('stuId').value = stu.id_siswa;
+      document.getElementById('stuName').value = stu.nama_siswa || '';
+      document.getElementById('stuParent').value = stu.nama_ortu || '';
+      document.getElementById('stuWa').value = stu.no_wa || '';
+      document.getElementById('stuRateOffline').value = stu.tarif_offline || 120000;
+      document.getElementById('stuRateOnline').value = stu.tarif_online || 100000;
+      document.getElementById('stuDefaultMode').value = stu.mode_default || 'Offline';
+      document.getElementById('modalStudent').classList.remove('hidden');
+    }
+
+    function saveStudent() {
+      const editId = document.getElementById('stuId').value;
+      const old = (appState.siswaLes||[]).find(function(s) { return s.id_siswa === editId; }) || {};
+      const obj = {
+        id_siswa: editId || ('S-' + Date.now()),
+        nama_siswa: document.getElementById('stuName').value.trim() || 'Siswa',
+        jenjang: old.jenjang || 'SMP',
+        nama_ortu: document.getElementById('stuParent').value.trim() || 'Wali',
+        no_wa: document.getElementById('stuWa').value.trim(),
+        tarif_offline: Number(document.getElementById('stuRateOffline').value || 120000),
+        tarif_online: Number(document.getElementById('stuRateOnline').value || 100000),
+        mode_default: document.getElementById('stuDefaultMode').value,
+        catatan: old.catatan || ''
+      };
+      if (!appState.siswaLes) appState.siswaLes = [];
+      if (editId) {
+        const idx = appState.siswaLes.findIndex(function(s) { return s.id_siswa === editId; });
+        if (idx > -1) appState.siswaLes[idx] = obj;
+      } else {
+        appState.siswaLes.push(obj);
+      }
+      closeModal('modalStudent');
+      renderLesTab();
+      renderDesktopRightWidgets();
+      cloudUpsertRow('Siswa_Les', 'id_siswa', obj);
+    }
+
+    function sendWhatsAppInvoice(idSiswa) {
+      const stu = (appState.siswaLes||[]).find(function(s) { return s.id_siswa === idSiswa; });
+      if (!stu) return;
+      const logs = (appState.logLes||[]).filter(function(l) { return l.id_siswa === idSiswa && l.status_bayar !== 'Lunas'; });
+      const tot = logs.reduce(function(a,b) { return a + Number(b.nominal||0); }, 0);
+      const rincian = logs.map(function(l,i) { return (i+1) + '. ' + formatDateIndo(l.tanggal) + ' (' + l.mode + ') - ' + l.materi + ' : ' + formatRupiah(l.nominal); }).join('\n');
+      const msg = (appState.config.wa_template || DEFAULT_WA_TEMPLATE)
+        .replace(/\{nama_ortu\}/g, stu.nama_ortu || 'Bapak/Ibu')
+        .replace(/\{nama_siswa\}/g, stu.nama_siswa)
+        .replace(/\{rincian_sesi\}/g, rincian || '-')
+        .replace(/\{jumlah_sesi\}/g, logs.length)
+        .replace(/\{total_biaya\}/g, formatRupiah(tot))
+        .replace(/\{rekening\}/g, appState.config.info_rekening || '')
+        .replace(/\{qris\}/g, appState.config.qris_url ? '\nLink QRIS: ' + appState.config.qris_url : '');
+      window.open('https://wa.me/' + stu.no_wa + '?text=' + encodeURIComponent(msg), '_blank');
+    }
+
+    // =========================================================================
+    // 4. CEK SLOT KOSONG, PRESET JP (0-9), JADWAL, GALERI & PENGATURAN
+    // =========================================================================
+    function renderFreeSlots() {
+      const dateStr = document.getElementById('slotCheckDate').value || currentSelectedDate;
+      const minDur = Number(document.getElementById('slotCheckDuration').value || 90);
+      const dayName = getDayName(dateStr);
+      
+      let dayStart = 6 * 60;
+      if (dayName === 'Senin' || dayName === 'Selasa' || dayName === 'Rabu' || dayName === 'Kamis') {
+        dayStart = 15 * 60;
+      } else if (dayName === 'Jumat') {
+        dayStart = 14 * 60;
+      } else {
+        dayStart = 8 * 60;
+      }
+      const dayEnd = 21 * 60;
+
+      const items = getSchedulesForDate(dateStr);
+      const busy = items.map(function(i) { return [timeToMin(i.start), timeToMin(i.end)]; }).sort(function(a,b) { return a[0]-b[0]; });
+      const merged = [];
+      busy.forEach(function(b) {
+        if (!merged.length || merged[merged.length-1][1] < b[0]) merged.push([b[0], b[1]]);
+        else merged[merged.length-1][1] = Math.max(merged[merged.length-1][1], b[1]);
+      });
+
+      const free = [];
+      let cursor = dayStart;
+      merged.forEach(function(b) {
+        if (b[0] > cursor && (b[0] - cursor) >= minDur) free.push([cursor, b[0]]);
+        cursor = Math.max(cursor, b[1]);
+      });
+      if (dayEnd - cursor >= minDur) free.push([cursor, dayEnd]);
+
+      const resEl = document.getElementById('freeSlotsResult');
+      if (free.length === 0) {
+        resEl.innerHTML = '<p class="text-xs text-rose-500">Tidak ada slot kosong berdurasi '+minDur+' menit.</p>';
+        return;
+      }
+      resEl.innerHTML = '<div class="grid grid-cols-2 sm:grid-cols-3 gap-2">' + free.map(function(w) {
+        return '<button onclick="bookFreeSlot(\''+dateStr+'\', \''+minToTime(w[0])+'\', '+minDur+')" class="p-3 bg-emerald-50 dark:bg-emerald-950 border border-emerald-200 dark:border-emerald-800 rounded-xl text-left"><div class="text-xs font-bold text-emerald-700 dark:text-emerald-300">'+minToTime(w[0])+' - '+minToTime(w[1])+'</div><div class="text-[10px] text-emerald-600">Klik untuk isi</div></button>';
+      }).join('') + '</div>';
+    }
+
+    function bookFreeSlot(dateStr, startTime, dur) {
+      openAddScheduleModal();
+      document.getElementById('schedScope').value = 'KHUSUS';
+      toggleSchedScopeFields();
+      document.getElementById('schedDate').value = dateStr;
+      document.getElementById('schedCategory').value = 'Les';
+      document.getElementById('schedTimeMode').value = 'JAM';
+      toggleSchedTimeMode();
+      document.getElementById('schedStartTime').value = startTime;
+      document.getElementById('schedEndTime').value = minToTime(timeToMin(startTime) + dur);
+    }
+
+    function openUploadRefModal() {
+      document.getElementById('refImageInput').value = '';
+      document.getElementById('refJudul').value = '';
+      document.getElementById('refQuality').value = getPhotoQuality();
+      document.getElementById('modalUploadRef').classList.remove('hidden');
+    }
+    function openCatatanModal(id) {
+      document.getElementById('catId').value = id || '';
+      document.getElementById('catJudul').value = '';
+      document.getElementById('catIsi').value = '';
+      document.getElementById('catTanggal').value = getTodayStr();
+      stagedCatatanPhoto = '';
+      stagedCatatanFile = null;
+      document.getElementById('catImageInput').value = '';
+      document.getElementById('catQuality').value = getPhotoQuality();
+      document.getElementById('catPinned').checked = false;
+      document.getElementById('catPhotoPreview').innerHTML = '';
+      if (id) {
+        const item = (appState.catatanRapat||[]).find(function(c) { return c.id_catatan === id; });
+        if (item) {
+          document.getElementById('catJudul').value = item.judul;
+          document.getElementById('catIsi').value = item.isi;
+          document.getElementById('catKategori').value = item.kategori;
+          document.getElementById('catTanggal').value = item.tanggal || '';
+          document.getElementById('catPinned').checked = isPinned(item);
+          if (item.foto_url) {
+            stagedCatatanPhoto = item.foto_url;
+            document.getElementById('catPhotoPreview').innerHTML = photoImgHtml(item.foto_url, 'w-20 h-20 object-cover rounded-lg cursor-pointer');
+          }
+        }
+      }
+      document.getElementById('modalCatatan').classList.remove('hidden');
+    }
+
+    function getPhotoQuality() {
+      try { return window.localStorage.getItem(PHOTO_QUALITY_KEY) || 'asli'; } catch (e) { return 'asli'; }
+    }
+    function setPhotoQuality(v) {
+      try { window.localStorage.setItem(PHOTO_QUALITY_KEY, v); } catch (e) {}
+    }
+
+    function readAsDataUrl(file) {
+      return new Promise(function(resolve, reject) {
+        const reader = new FileReader();
+        reader.onload = function() {
+          let url = String(reader.result);
+          // Sebagian WebView tidak mengisi tipe file; server hanya menerima data:image/
+          if (url.indexOf('data:image/') !== 0) url = url.replace(/^data:[^;,]*/, 'data:image/jpeg');
+          resolve(url);
+        };
+        reader.onerror = function() { reject(new Error('Foto tidak bisa dibaca.')); };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function preparePhoto(file, mode) {
+      if (mode === 'asli') {
+        if (file.size > 12 * 1024 * 1024) return Promise.reject(new Error('Foto lebih dari 12 MB. Pilih kualitas "Tajam".'));
+        return readAsDataUrl(file);
+      }
+      const maxDim = mode === 'hemat' ? 900 : 2400;
+      const quality = mode === 'hemat' ? 0.72 : 0.9;
+      return readAsDataUrl(file).then(function(src) {
+        return new Promise(function(resolve, reject) {
+          const img = new Image();
+          img.onload = function() {
+            const ratio = Math.min(1, maxDim / Math.max(img.width, img.height));
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(img.width * ratio);
+            canvas.height = Math.round(img.height * ratio);
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = function() { reject(new Error('Format foto tidak bisa dikompres. Pilih kualitas "Asli".')); };
+          img.src = src;
+        });
+      });
+    }
+
+    // Satu per satu supaya HP tidak kehabisan memori
+    function preparePhotos(files, mode, btnId) {
+      const btn = document.getElementById(btnId);
+      const label = btn.textContent;
+      isSavingPhoto = true;
+      btn.disabled = true;
+      btn.textContent = 'Memproses foto...';
+      function done() { isSavingPhoto = false; btn.disabled = false; btn.textContent = label; }
+      const out = [];
+      return files.reduce(function(chain, f) {
+        return chain.then(function() { return preparePhoto(f, mode).then(function(u) { out.push(u); }); });
+      }, Promise.resolve()).then(function() {
+        if (out.join('').length > 40 * 1000 * 1000) throw new Error('Total foto terlalu besar. Kurangi jumlah foto atau pilih "Tajam".');
+        done();
+        return out;
+      }).catch(function(err) { done(); alert(err.message); throw err; });
+    }
+
+    function handleCatatanPhotoSelected(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      stagedCatatanFile = file;
+      document.getElementById('catPhotoPreview').innerHTML = photoImgHtml(URL.createObjectURL(file), 'w-20 h-20 object-cover rounded-lg cursor-pointer');
+    }
+
+    function saveReferensiGambar() {
+      if (isSavingPhoto) return;
+      const file = document.getElementById('refImageInput').files[0];
+      if (!file) { alert('Pilih gambar.'); return; }
+      const kategori = document.getElementById('refKategori').value;
+      const judul = document.getElementById('refJudul').value || 'Referensi';
+      preparePhotos([file], document.getElementById('refQuality').value, 'btnSaveRef').then(function(urls) {
+        const obj = { id_ref: 'REF-' + Date.now(), kategori: kategori, judul: judul, foto_url: urls[0], tanggal: getTodayStr() };
+        appState.referensiGambar.push(obj);
+        closeModal('modalUploadRef');
+        renderReferensiGrid();
+        cloudUpsertRow('Referensi_Gambar', 'id_ref', obj);
+      }, function() {});
+    }
+
+    function getSort(p) { return readStore('TEACHMATE_SORT_' + p) || 'new'; }
+    function setSort(p, v) { try { window.localStorage.setItem('TEACHMATE_SORT_' + p, v); } catch (e) {} }
+    function isPinned(item) { return String(item.is_pinned).toLowerCase() === 'true'; }
+
+    // Cari + filter kategori + urutkan. Tanggal sama: yang dibuat belakangan dianggap lebih baru (angka di ID)
+    function filterAndSort(prefix, list, idKey) {
+      const catSel = document.getElementById(prefix + 'Category');
+      const current = catSel.value || 'ALL';
+      const cats = Array.from(new Set(list.map(function(x) { return x.kategori; }).filter(Boolean))).sort();
+      catSel.innerHTML = '<option value="ALL">Semua kategori</option>' + cats.map(function(c) { return '<option value="' + escHtml(c) + '">' + escHtml(c) + '</option>'; }).join('');
+      catSel.value = cats.indexOf(current) !== -1 ? current : 'ALL';
+      const sort = getSort(prefix);
+      document.getElementById(prefix + 'Sort').value = sort;
+      const q = document.getElementById(prefix + 'Search').value.trim().toLowerCase();
+      function stamp(x) { return Number(String(x[idKey]).replace(/\D/g, '')) || 0; }
+      function newer(a, b) { return String(b.tanggal).localeCompare(String(a.tanggal)) || stamp(b) - stamp(a); }
+      return list.filter(function(x) {
+        return (catSel.value === 'ALL' || x.kategori === catSel.value) &&
+          (!q || (String(x.judul) + ' ' + String(x.isi || '')).toLowerCase().indexOf(q) !== -1);
+      }).sort(function(a, b) {
+        if (sort === 'az') return String(a.judul).localeCompare(String(b.judul), 'id') || newer(a, b);
+        return sort === 'old' ? -newer(a, b) : newer(a, b);
+      });
+    }
+
+    function renderReferensiGrid() {
+      const container = document.getElementById('referensiGridContainer');
+      if (!container) return;
+      const list = filterAndSort('ref', appState.referensiGambar || [], 'id_ref');
+      if (list.length === 0) {
+        container.innerHTML = '<p class="text-xs text-slate-400 col-span-full text-center py-6">Tidak ada gambar.</p>';
+        return;
+      }
+      container.innerHTML = list.map(function(item) {
+        return '<div class="bg-white dark:bg-slate-900 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col">' +
+          '<div class="relative aspect-video bg-slate-100 dark:bg-slate-800">' +
+            photoImgHtml(item.foto_url, 'w-full h-full object-contain cursor-pointer') +
+            '<span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-indigo-600 text-white text-[10px] font-bold">'+item.kategori+'</span>' +
+          '</div>' +
+          '<div class="p-3.5 flex justify-between items-center">' +
+            '<div><h4 class="font-bold text-xs">'+item.judul+'</h4><p class="text-[10px] text-slate-400">'+item.tanggal+'</p></div>' +
+            '<button onclick="deleteReferensi(\''+item.id_ref+'\')" class="text-rose-500 text-xs"><i class="fa-solid fa-trash"></i></button>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+    }
+
+    function deleteReferensi(id) {
+      askConfirm('Hapus gambar?', function() {
+        appState.referensiGambar = appState.referensiGambar.filter(function(r) { return r.id_ref !== id; });
+        renderReferensiGrid();
+        cloudDeleteRow('Referensi_Gambar', 'id_ref', id);
+      });
+    }
+
+    function saveCatatanRapat() {
+      if (isSavingPhoto) return;
+      const id = document.getElementById('catId').value;
+      const obj = {
+        id_catatan: id || 'CAT-' + Date.now(),
+        judul: document.getElementById('catJudul').value || 'Catatan',
+        tanggal: document.getElementById('catTanggal').value,
+        kategori: document.getElementById('catKategori').value,
+        isi: document.getElementById('catIsi').value,
+        foto_url: stagedCatatanPhoto,
+        is_pinned: document.getElementById('catPinned').checked ? 'true' : 'false'
+      };
+      function commit() {
+        const idx = appState.catatanRapat.findIndex(function(c) { return c.id_catatan === obj.id_catatan; });
+        if (idx > -1) appState.catatanRapat[idx] = obj;
+        else appState.catatanRapat.push(obj);
+        closeModal('modalCatatan');
+        renderCatatanList();
+        cloudUpsertRow('Catatan_Rapat', 'id_catatan', obj);
+      }
+      if (!stagedCatatanFile) { commit(); return; }
+      preparePhotos([stagedCatatanFile], document.getElementById('catQuality').value, 'btnSaveCat').then(function(urls) {
+        obj.foto_url = urls[0];
+        commit();
+      }, function() {});
+    }
+
+    function renderCatatanList() {
+      const container = document.getElementById('catatanListContainer');
+      if (!container) return;
+      // Catatan yang disematkan tetap paling atas
+      const list = filterAndSort('note', appState.catatanRapat || [], 'id_catatan').sort(function(a, b) { return isPinned(b) - isPinned(a); });
+      if (list.length === 0) {
+        container.innerHTML = '<p class="text-xs text-slate-400 text-center py-6">Tidak ada catatan.</p>';
+        return;
+      }
+      container.innerHTML = list.map(function(item) {
+        return '<div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border '+(isPinned(item)?'border-indigo-500/50':'border-slate-200 dark:border-slate-800')+' shadow-sm space-y-2">' +
+          '<div class="flex justify-between items-center">' +
+            '<div class="flex items-center gap-2"><span class="px-2 py-0.5 rounded text-[10px] font-bold bg-indigo-500/10 text-indigo-500">'+item.kategori+'</span>'+(isPinned(item)?'<i class="fa-solid fa-thumbtack text-indigo-500 text-xs"></i>':'')+'</div>' +
+            '<div class="flex items-center gap-2 text-xs"><span class="text-slate-400">'+(item.tanggal||'')+'</span><button onclick="openCatatanModal(\''+item.id_catatan+'\')" class="text-indigo-500"><i class="fa-solid fa-pen"></i></button><button onclick="deleteCatatan(\''+item.id_catatan+'\')" class="text-rose-500"><i class="fa-solid fa-trash"></i></button></div>' +
+          '</div>' +
+          '<h4 class="font-bold text-sm">'+item.judul+'</h4>' +
+          '<p class="text-xs text-slate-600 dark:text-slate-300 whitespace-pre-line">'+item.isi+'</p>' +
+          (item.foto_url?'<div class="mt-2">'+photoImgHtml(item.foto_url, 'w-24 h-24 object-cover rounded-xl cursor-pointer')+'</div>':'') +
+        '</div>';
+      }).join('');
+    }
+
+    function deleteCatatan(id) {
+      askConfirm('Hapus catatan?', function() {
+        appState.catatanRapat = appState.catatanRapat.filter(function(c) { return c.id_catatan !== id; });
+        renderCatatanList();
+        cloudDeleteRow('Catatan_Rapat', 'id_catatan', id);
+      });
+    }
+
+    // Link Google Drive (/view) adalah halaman web, bukan gambar: ubah ke alamat gambar langsung
+    function driveFileId(url) {
+      const m = String(url || '').match(/drive\.google\.com\/(?:file\/d\/|[^?]*\?(?:.*&)?id=)([\w-]+)/);
+      return m ? m[1] : '';
+    }
+    function imageSrc(url, size) {
+      const id = driveFileId(url);
+      return id ? 'https://lh3.googleusercontent.com/d/' + id + '=' + size : String(url || '');
+    }
+    function useDriveFallback(img, id) {
+      img.onerror = null;
+      img.src = 'https://drive.google.com/thumbnail?id=' + id + '&sz=w4000';
+    }
+    function photoImgHtml(url, cls) {
+      const id = driveFileId(url);
+      return '<img alt="Foto" src="' + imageSrc(url, 'w800') + '" data-full="' + String(url || '').replace(/"/g, '&quot;') + '" class="' + cls + '" onclick="openLightbox(this.getAttribute(\'data-full\') || this.src)"' +
+        (id ? ' onerror="useDriveFallback(this,\'' + id + '\')"' : '') + '/>';
+    }
+
+    // ---- Penampil foto: cubit untuk zoom, geser, ketuk dua kali ----
+    const zoom = { s: 1, x: 0, y: 0 };
+    const MAX_ZOOM = 8;
+
+    function applyZoom() {
+      const img = document.getElementById('lightboxImg');
+      const stage = document.getElementById('lightboxStage');
+      if (!img.naturalWidth) return;
+      const fit = Math.min(stage.clientWidth / img.naturalWidth, stage.clientHeight / img.naturalHeight);
+      const w = img.naturalWidth * fit * zoom.s;
+      const h = img.naturalHeight * fit * zoom.s;
+      const maxX = Math.max(0, (w - stage.clientWidth) / 2);
+      const maxY = Math.max(0, (h - stage.clientHeight) / 2);
+      zoom.x = Math.max(-maxX, Math.min(maxX, zoom.x));
+      zoom.y = Math.max(-maxY, Math.min(maxY, zoom.y));
+      img.style.width = w + 'px';
+      img.style.height = h + 'px';
+      img.style.transform = 'translate(' + zoom.x + 'px,' + zoom.y + 'px)';
+    }
+    // px, py = titik zoom, dihitung dari tengah layar
+    function zoomAt(newScale, px, py) {
+      const s = Math.max(1, Math.min(MAX_ZOOM, newScale));
+      zoom.x = px - (px - zoom.x) * (s / zoom.s);
+      zoom.y = py - (py - zoom.y) * (s / zoom.s);
+      zoom.s = s;
+      applyZoom();
+    }
+    function zoomStep(f) { zoomAt(zoom.s * f, 0, 0); }
+    function resetZoom() { zoom.s = 1; zoom.x = 0; zoom.y = 0; applyZoom(); }
+
+    function initLightboxGestures() {
+      const stage = document.getElementById('lightboxStage');
+      const points = new Map();
+      let lastTap = 0, downAt = 0, moved = 0;
+
+      function fromCenter(x, y) {
+        const r = stage.getBoundingClientRect();
+        return { x: x - r.left - r.width / 2, y: y - r.top - r.height / 2 };
+      }
+      function gesture() {
+        const p = Array.from(points.values());
+        if (p.length < 2) return { x: p[0].x, y: p[0].y, d: 0 };
+        return { x: (p[0].x + p[1].x) / 2, y: (p[0].y + p[1].y) / 2, d: Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y) };
+      }
+
+      stage.addEventListener('pointerdown', function(e) {
+        e.preventDefault();
+        try { stage.setPointerCapture(e.pointerId); } catch (err) {}
+        if (points.size === 0) { downAt = Date.now(); moved = 0; }
+        else moved = 99;
+        points.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      });
+      stage.addEventListener('pointermove', function(e) {
+        if (!points.has(e.pointerId)) return;
+        const before = gesture();
+        const old = points.get(e.pointerId);
+        moved += Math.abs(e.clientX - old.x) + Math.abs(e.clientY - old.y);
+        points.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        const after = gesture();
+        zoom.x += after.x - before.x;
+        zoom.y += after.y - before.y;
+        if (before.d > 0 && after.d > 0) {
+          const c = fromCenter(after.x, after.y);
+          zoomAt(zoom.s * after.d / before.d, c.x, c.y);
+        } else {
+          applyZoom();
+        }
+      });
+      function end(e) {
+        if (!points.delete(e.pointerId) || points.size > 0 || e.type !== 'pointerup') return;
+        const now = Date.now();
+        if (moved > 10 || now - downAt > 300) { lastTap = 0; return; }
+        if (now - lastTap < 320) {
+          const c = fromCenter(e.clientX, e.clientY);
+          if (zoom.s > 1.05) resetZoom(); else zoomAt(3, c.x, c.y);
+          lastTap = 0;
+        } else {
+          lastTap = now;
+        }
+      }
+      stage.addEventListener('pointerup', end);
+      stage.addEventListener('pointercancel', end);
+      stage.addEventListener('wheel', function(e) {
+        e.preventDefault();
+        const c = fromCenter(e.clientX, e.clientY);
+        zoomAt(zoom.s * (e.deltaY < 0 ? 1.2 : 1 / 1.2), c.x, c.y);
+      }, { passive: false });
+      document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLightbox(); });
+    }
+
+    function openLightbox(url) {
+      const img = document.getElementById('lightboxImg');
+      const info = document.getElementById('lightboxInfo');
+      const id = driveFileId(url);
+      info.textContent = 'Memuat foto...';
+      document.getElementById('modalLightbox').classList.remove('hidden');
+      img.onload = function() { info.textContent = img.naturalWidth + ' x ' + img.naturalHeight + ' px • cubit / ketuk 2x'; resetZoom(); };
+      img.onerror = function() {
+        if (id) { img.onerror = function() { info.textContent = 'Foto gagal dimuat'; }; img.src = 'https://drive.google.com/thumbnail?id=' + id + '&sz=w4000'; }
+        else info.textContent = 'Foto gagal dimuat';
+      };
+      img.style.width = img.style.height = '0px';
+      resetZoom();
+      img.src = imageSrc(url, 's0');
+    }
+    function closeLightbox() {
+      document.getElementById('modalLightbox').classList.add('hidden');
+      document.getElementById('lightboxImg').removeAttribute('src');
+    }
+
+    // ===== JURNAL: urut waktu mengajar, edit, dan pengingat =====
+    function normName(v) { return String(v || '').trim().toLowerCase().replace(/\s+/g, ' '); }
+
+    function getJsonConfig(key, fallback) {
+      try { return JSON.parse(appState.config[key]) || fallback; } catch (e) { return fallback; }
+    }
+    function setJsonConfig(key, value) {
+      appState.config[key] = JSON.stringify(value);
+      cloudUpsertRow('Config', 'key', { key: key, value: appState.config[key] });
+    }
+
+    function findJurnal(date, kelas) {
+      return (appState.jurnalSekolah || []).find(function(j) { return j.tanggal === date && normName(j.kelas) === normName(kelas); });
+    }
+
+    // Terbaru di atas menurut tanggal mengajar; dalam satu hari urut jam pelajaran
+    function sortedJurnal(list) {
+      const cache = {};
+      function startOf(j) {
+        if (!cache[j.tanggal]) cache[j.tanggal] = getSchedulesForDate(j.tanggal);
+        const it = cache[j.tanggal].find(function(x) { return !x.isBreak && normName(x.judul) === normName(j.kelas); });
+        return it ? timeToMin(it.start) : 9999;
+      }
+      return list.map(function(j) { return { j: j, d: String(j.tanggal), s: startOf(j) }; })
+        .sort(function(a, b) { return b.d.localeCompare(a.d) || a.s - b.s; })
+        .map(function(x) { return x.j; });
+    }
+
+    function needsJurnal(item) {
+      if (item.isBreak || item.kategori === 'Les') return false;
+      const rules = getJsonConfig('jurnal_rules', {});
+      const key = normName(item.judul);
+      if (rules[key] !== undefined) return !!rules[key];
+      return ['Sekolah', 'Klinis', 'BINSA'].indexOf(item.kategori) !== -1 &&
+        !(item.kategori === 'Sekolah' && item.mode_waktu === 'JAM') && !/sapa wali/i.test(item.judul);
+    }
+
+    function dateStrBack(days) {
+      const d = new Date();
+      d.setDate(d.getDate() - days);
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    }
+
+    function getMissingJurnal() {
+      if (!(appState.jurnalSekolah || []).length && !(appState.jadwalRutin || []).length) return [];
+      const skip = getJsonConfig('jurnal_skip', []);
+      const now = new Date();
+      const nowMins = now.getHours() * 60 + now.getMinutes();
+      const missing = [];
+      for (let back = 0; back < 7; back++) {
+        const date = dateStrBack(back);
+        if (skip.indexOf(date + '|*') !== -1) continue;
+        const byClass = {};
+        getSchedulesForDate(date).forEach(function(it) {
+          if (needsJurnal(it)) {
+            const key = normName(it.judul);
+            if (!byClass[key] || timeToMin(it.end) > timeToMin(byClass[key].end)) byClass[key] = it;
+          }
+        });
+        Object.keys(byClass).map(function(k) { return byClass[k]; }).forEach(function(it) {
+          if (back === 0 && timeToMin(it.end) > nowMins) return;
+          if (findJurnal(date, it.judul) || skip.indexOf(date + '|' + normName(it.judul)) !== -1) return;
+          missing.push({ date: date, judul: it.judul, kategori: it.kategori, start: it.start, end: it.end });
+        });
+      }
+      return missing;
+    }
+
+    function skipJurnal(date, kelas) {
+      const label = kelas === '*' ? 'semua kelas' : kelas;
+      askConfirm('Tandai ' + label + ' pada ' + formatDateIndo(date) + ' tidak perlu jurnal (libur / tidak mengajar)?', function() {
+        const limit = dateStrBack(60);
+        const skip = getJsonConfig('jurnal_skip', []).filter(function(x) { return x.slice(0, 10) >= limit; });
+        skip.push(date + '|' + (kelas === '*' ? '*' : normName(kelas)));
+        setJsonConfig('jurnal_skip', skip);
+        renderTodayDashboard();
+        renderJurnalTab();
+      });
+    }
+
+    function missingListHtml(missing) {
+      let html = '', lastDate = '';
+      missing.forEach(function(m) {
+        if (m.date !== lastDate) {
+          lastDate = m.date;
+          html += '<div class="flex items-center justify-between pt-1"><span class="text-[11px] font-bold text-slate-400">' + getDayName(m.date) + ', ' + formatDateIndo(m.date) + '</span>' +
+            '<button type="button" onclick="skipJurnal(\'' + m.date + '\', \'*\')" class="text-[11px] text-slate-400 underline">Libur sehari</button></div>';
+        }
+        html += '<div class="rounded-xl p-3 bg-amber-500/10 border border-amber-500/40 space-y-2"><div class="text-xs font-bold">' + escHtml(m.judul) + ' <span class="font-normal text-slate-400">' + m.start + ' - ' + m.end + '</span></div>' +
+          '<div class="flex justify-between gap-6"><button type="button" onclick="skipJurnal(\'' + m.date + '\', \'' + escAttr(m.judul) + '\')" class="px-3 py-2 text-[11px] text-slate-400">Tidak mengajar</button>' +
+          '<button type="button" onclick="openJurnalModal(\'' + escAttr(m.judul) + '\', \'' + escAttr(m.kategori) + '\', \'' + m.date + '\')" class="flex-1 py-2 rounded-lg bg-amber-500 text-white text-xs font-bold">Isi Jurnal</button></div></div>';
+      });
+      return html;
+    }
+
+    function renderMissingJurnal() {
+      const missing = getMissingJurnal();
+      const html = missingListHtml(missing);
+      const banner = document.getElementById('missingBanner');
+      banner.classList.toggle('hidden', missing.length === 0);
+      banner.innerHTML = '<i class="fa-solid fa-bell mr-1"></i> ' + missing.length + ' jurnal belum diisi. Ketuk untuk mengisi.';
+      const badge = document.getElementById('jurnalBadge');
+      badge.classList.toggle('hidden', missing.length === 0);
+      badge.textContent = missing.length;
+      document.getElementById('jurnalMissingList').innerHTML = missing.length ? '<h3 class="text-xs font-bold uppercase tracking-wider text-amber-500">Belum diisi (' + missing.length + ')</h3>' + html : '';
+      document.getElementById('reminderList').innerHTML = html;
+      if (!missing.length) closeModal('modalReminder');
+    }
+
+    function openReminder() {
+      renderMissingJurnal();
+      if (getMissingJurnal().length) document.getElementById('modalReminder').classList.remove('hidden');
+    }
+
+    // Muncul sekali setiap aplikasi dibuka, tidak menimpa jendela lain
+    function maybeShowReminder() {
+      if (reminderShown || !getMissingJurnal().length) return;
+      if (document.querySelector('.fixed[id^="modal"]:not(.hidden), #pinScreen:not(.hidden)')) return;
+      reminderShown = true;
+      openReminder();
+    }
+
+    function fillClassFilter(id, list) {
+      const sel = document.getElementById(id);
+      const current = sel.value || 'ALL';
+      const names = Array.from(new Set(list.map(function(j) { return String(j.kelas).trim(); }))).sort();
+      sel.innerHTML = '<option value="ALL">Semua Kelas</option>' + names.map(function(n) { return '<option value="' + escHtml(n) + '">' + escHtml(n) + '</option>'; }).join('');
+      sel.value = names.indexOf(current) !== -1 ? current : 'ALL';
+    }
+
+    function filterJurnal(month, kelas) {
+      return (appState.jurnalSekolah || []).filter(function(j) {
+        return (!month || String(j.tanggal).indexOf(month) === 0) && (kelas === 'ALL' || String(j.kelas).trim() === kelas);
+      });
+    }
+
+    function jurnalPhotos(j) {
+      return (j.foto_list || String(j.foto_urls || '').split(' | ')).filter(Boolean);
+    }
+
+    function renderJurnalTab() {
+      const all = appState.jurnalSekolah || [];
+      fillClassFilter('jurnalFilterClass', all);
+      fillClassFilter('csvFilterClass', all);
+      const list = sortedJurnal(filterJurnal(document.getElementById('jurnalFilterMonth').value, document.getElementById('jurnalFilterClass').value));
+      let html = '', lastDate = '';
+      list.forEach(function(j) {
+        if (j.tanggal !== lastDate) {
+          lastDate = j.tanggal;
+          html += '<h4 class="text-[11px] font-bold uppercase text-slate-400 pt-1">' + getDayName(j.tanggal) + ', ' + formatDateIndo(j.tanggal) + '</h4>';
+        }
+        const photos = jurnalPhotos(j);
+        html += '<div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm">' +
+          '<div class="flex justify-between items-start gap-3"><div class="min-w-0"><div class="text-[11px] font-bold text-indigo-500">' + escHtml(j.kelas) + '</div><div class="text-sm font-bold mt-0.5">' + escHtml(j.materi) + '</div>' +
+          (j.catatan_pr ? '<div class="text-[11px] text-slate-400 mt-0.5">PR: ' + escHtml(j.catatan_pr) + '</div>' : '') + '</div>' +
+          '<button type="button" onclick="editJurnal(\'' + escAttr(j.id_jurnal) + '\')" class="shrink-0 px-4 py-2 rounded-lg bg-indigo-600/10 text-indigo-500 text-xs font-bold"><i class="fa-solid fa-pen mr-1"></i>Edit</button></div>' +
+          (photos.length ? '<div class="flex gap-2 flex-wrap mt-2">' + photos.map(function(u) { return photoImgHtml(u, 'w-16 h-16 object-cover rounded-lg cursor-pointer'); }).join('') + '</div>' : '') +
+        '</div>';
+      });
+      document.getElementById('jurnalList').innerHTML = html || '<p class="text-xs text-slate-400 text-center py-6">Belum ada jurnal.</p>';
+      renderMissingJurnal();
+      renderJurnalRules();
+    }
+
+    function renderJurnalRules() {
+      const seen = {};
+      (appState.jadwalRutin || []).concat(appState.agendaKhusus || []).forEach(function(it) {
+        const key = normName(it.judul);
+        if (it.kategori !== 'Les' && key && !seen[key]) seen[key] = it;
+      });
+      document.getElementById('jurnalRulesList').innerHTML = Object.keys(seen).sort().map(function(k) {
+        const it = seen[k];
+        return '<label class="flex items-center gap-2 text-xs py-1"><input type="checkbox" ' + (needsJurnal(it) ? 'checked' : '') + ' onchange="toggleJurnalRule(\'' + escAttr(k) + '\', this.checked)"> ' + escHtml(it.judul) + '</label>';
+      }).join('');
+    }
+
+    function toggleJurnalRule(key, checked) {
+      const rules = getJsonConfig('jurnal_rules', {});
+      rules[key] = checked;
+      setJsonConfig('jurnal_rules', rules);
+      renderTodayDashboard();
+    }
+
+    // Jika kelas pada tanggal itu sudah punya jurnal, jendela terbuka dalam mode edit
+    function openJurnalModal(judulKelas, kategori, tanggal) {
+      const date = tanggal || currentSelectedDate;
+      const existing = findJurnal(date, judulKelas);
+      if (existing) { editJurnal(existing.id_jurnal); return; }
+      fillJurnalForm({ id_jurnal: '', tanggal: date, kategori: kategori || 'Sekolah', kelas: judulKelas, materi: '', catatan_pr: '' });
+    }
+
+    function editJurnal(id) {
+      const j = (appState.jurnalSekolah || []).find(function(x) { return x.id_jurnal === id; });
+      if (j) fillJurnalForm(j);
+    }
+
+    function fillJurnalForm(j) {
+      closeModal('modalReminder');
+      document.getElementById('modalJurnalTitle').textContent = j.id_jurnal ? 'Edit Jurnal' : 'Jurnal & Dokumentasi Kelas';
+      document.getElementById('jurnalEditId').value = j.id_jurnal;
+      document.getElementById('jurnalKelas').value = j.kelas;
+      document.getElementById('jurnalKategori').value = j.kategori || 'Sekolah';
+      document.getElementById('jurnalTanggal').value = j.tanggal;
+      document.getElementById('jurnalMateri').value = j.materi || '';
+      document.getElementById('jurnalPr').value = j.catatan_pr || '';
+      document.getElementById('jurQuality').value = getPhotoQuality();
+      document.getElementById('btnDeleteJur').classList.toggle('hidden', !j.id_jurnal);
+      stagedJurnalPhotos = jurnalPhotos(j).map(function(u) { return { url: u, preview: u }; });
+      renderJurnalPreviews();
+      document.getElementById('modalJurnal').classList.remove('hidden');
+    }
+
+    function handleJurnalPhotosSelected(e) {
+      Array.from(e.target.files || []).forEach(function(file) {
+        stagedJurnalPhotos.push({ file: file, preview: URL.createObjectURL(file) });
+      });
+      renderJurnalPreviews();
+      e.target.value = '';
+    }
+
+    function renderJurnalPreviews() {
+      document.getElementById('jurnalPhotoPreview').innerHTML = stagedJurnalPhotos.map(function(p,i) {
+        return '<div class="relative">' + photoImgHtml(p.preview, 'w-full h-16 object-cover rounded-lg cursor-pointer') + '<button type="button" onclick="stagedJurnalPhotos.splice('+i+',1);renderJurnalPreviews()" class="absolute top-0 right-0 bg-rose-600 text-white text-[10px] w-5 h-5 rounded-full">×</button></div>';
+      }).join('');
+    }
+
+    function refreshJurnalViews() {
+      renderTodayDashboard();
+      renderDesktopRightWidgets();
+      renderJurnalTab();
+    }
+
+    function saveJurnalSekolah(confirmed) {
+      if (isSavingPhoto) return;
+      const materi = document.getElementById('jurnalMateri').value.trim();
+      if (!materi) { alert('Isi materi.'); return; }
+      const editId = document.getElementById('jurnalEditId').value;
+      const row = {
+        id_jurnal: editId || 'JRN-' + Date.now(),
+        tanggal: document.getElementById('jurnalTanggal').value,
+        kategori: document.getElementById('jurnalKategori').value,
+        kelas: document.getElementById('jurnalKelas').value,
+        materi: materi,
+        catatan_pr: document.getElementById('jurnalPr').value.trim()
+      };
+      if (!row.tanggal) { alert('Isi tanggal.'); return; }
+      const other = findJurnal(row.tanggal, row.kelas);
+      if (other && other.id_jurnal !== row.id_jurnal && confirmed !== true) { askConfirm('Kelas ini sudah punya jurnal pada tanggal tersebut. Tetap simpan?', function() { saveJurnalSekolah(true); }); return; }
+      const staged = stagedJurnalPhotos.slice();
+      const files = staged.filter(function(p) { return p.file; }).map(function(p) { return p.file; });
+      preparePhotos(files, document.getElementById('jurQuality').value, 'btnSaveJur').then(function(urls) {
+        let n = 0;
+        // Hanya foto_list yang dikirim, agar ukuran unggahan tidak dobel
+        row.foto_list = staged.map(function(p) { return p.file ? urls[n++] : p.url; });
+        const local = Object.assign({ foto_urls: row.foto_list.join(' | ') }, row);
+        if (!appState.jurnalSekolah) appState.jurnalSekolah = [];
+        const idx = appState.jurnalSekolah.findIndex(function(x) { return x.id_jurnal === row.id_jurnal; });
+        if (idx > -1) appState.jurnalSekolah[idx] = local;
+        else appState.jurnalSekolah.push(local);
+        closeModal('modalJurnal');
+        refreshJurnalViews();
+        cloudUpsertRow('Jurnal_Sekolah', 'id_jurnal', row);
+      }, function() {});
+    }
+
+    function deleteJurnal() {
+      const id = document.getElementById('jurnalEditId').value;
+      if (!id) return;
+      askConfirm('Hapus jurnal ini? (Foto di Google Drive tidak ikut terhapus.)', function() {
+        appState.jurnalSekolah = (appState.jurnalSekolah || []).filter(function(x) { return x.id_jurnal !== id; });
+        closeModal('modalJurnal');
+        refreshJurnalViews();
+        cloudDeleteRow('Jurnal_Sekolah', 'id_jurnal', id);
+      });
+    }
+
+    function renderMasterScheduleList() {
+      const filter = document.getElementById('filterDaySchedule').value;
+      if (filter === 'KHUSUS') {
+        const kList = appState.agendaKhusus || [];
+        document.getElementById('masterScheduleList').innerHTML = kList.map(function(a) {
+          return '<div class="bg-white dark:bg-slate-900 p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 flex justify-between items-center"><div><span class="text-[10px] font-bold text-amber-500">' + formatDateIndo(a.tanggal) + ' • ' + a.kategori + '</span><h4 class="font-bold text-xs mt-1">' + a.judul + '</h4><p class="text-[10px] text-slate-400">' + (a.lokasi||'-') + '</p></div><button onclick="openEditScheduleModal(\'' + escAttr(a.id) + '\', \'KHUSUS\')" class="text-indigo-500"><i class="fa-solid fa-pen"></i></button></div>';
+        }).join('');
+        return;
+      }
+      const list = (appState.jadwalRutin||[]).filter(function(j) { return filter==='ALL' || j.hari===filter; });
+      document.getElementById('masterScheduleList').innerHTML = list.map(function(j) {
+        const timeInfo = j.mode_waktu === 'JP' ? 'JP ' + j.jp_mulai + '-' + j.jp_selesai : (j.jam_mulai + '-' + j.jam_selesai);
+        return '<div class="bg-white dark:bg-slate-900 p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 flex justify-between items-center"><div><span class="text-[10px] font-bold text-indigo-500">'+j.hari+' • '+timeInfo+'</span><h4 class="font-bold text-xs mt-1">'+j.judul+'</h4><p class="text-[10px] text-slate-400">'+(j.lokasi||'-')+'</p></div><button onclick="openEditScheduleModal(\''+escAttr(j.id)+'\', \'RUTIN\')" class="text-indigo-500"><i class="fa-solid fa-pen"></i></button></div>';
+      }).join('');
+    }
+
+    function renderPresetEditorSelect() {
+      const sel = document.getElementById('presetEditorSelect');
+      const presets = getPresets();
+      sel.innerHTML = Object.keys(presets).map(function(k) { return '<option value="'+k+'">'+presets[k].name+'</option>'; }).join('');
+      loadPresetToEditor(sel.value);
+    }
+
+    function loadPresetToEditor(k) {
+      const p = getPresets()[k];
+      if (!p) return;
+      const jpKeys = ['0','1','2','3','4','5','6','7','8','9'];
+      document.getElementById('presetSlotsEditor').innerHTML = jpKeys.map(function(jp) {
+        const s = (p.slots[jp] || ['07:30','08:10']);
+        return '<div class="grid grid-cols-3 items-center gap-2 text-xs"><span class="font-semibold">JP '+jp+'</span><input type="time" id="pe_start_'+jp+'" value="'+s[0]+'" class="bg-slate-100 dark:bg-slate-800 rounded px-2 py-1"/><input type="time" id="pe_end_'+jp+'" value="'+s[1]+'" class="bg-slate-100 dark:bg-slate-800 rounded px-2 py-1"/></div>';
+      }).join('');
+    }
+
+    function saveCurrentPreset() {
+      const k = document.getElementById('presetEditorSelect').value;
+      const p = getPresets();
+      for (let jp=0; jp<=9; jp++) {
+        p[k].slots[String(jp)] = [document.getElementById('pe_start_'+jp).value||'-', document.getElementById('pe_end_'+jp).value||'-'];
+      }
+      // Sinkronkan jam istirahat paten (setelah JP 3 dan JP 6) dengan batas slot baru
+      if (p[k].breaks) {
+        p[k].breaks.forEach(function(b) {
+          const prev = p[k].slots[String(b.afterJp)], next = p[k].slots[String(Number(b.afterJp) + 1)];
+          if (prev && next && prev[1] !== '-' && next[0] !== '-') {
+            b.start = prev[1];
+            b.end = next[0];
+          }
+        });
+      }
+      appState.config.presets_json = JSON.stringify(p);
+      cloudUpsertRow('Config', 'key', {key: 'presets_json', value: appState.config.presets_json});
+      renderTodayDashboard();
+      alert('Preset JP (0-9) & jam istirahat berhasil disimpan!');
+    }
+
+    function escHtml(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function openNewPresetModal() {
+      const presets = getPresets();
+      const current = document.getElementById('presetEditorSelect').value;
+      document.getElementById('npBase').innerHTML = Object.keys(presets).map(function(k) {
+        return '<option value="' + escHtml(k) + '">' + escHtml(presets[k].name) + '</option>';
+      }).join('');
+      if (presets[current]) document.getElementById('npBase').value = current;
+      document.getElementById('npFrom').innerHTML = [0,1,2,3,4,5,6,7,8,9].map(function(j) { return '<option value="' + j + '">JP ' + j + ' dst.</option>'; }).join('');
+      document.getElementById('npFrom').value = '1';
+      document.getElementById('npDir').value = '-1';
+      document.getElementById('npName').value = '';
+      document.getElementById('npMin').value = 40;
+      document.getElementById('npChips').innerHTML = [5,10,15,30,35,40,70,80].map(function(m) {
+        return '<button type="button" onclick="setShiftMinutes(' + m + ')" class="px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 text-[11px] font-semibold">' + m + ' mnt</button>';
+      }).join('');
+      renderNewPresetPreview();
+      document.getElementById('modalPreset').classList.remove('hidden');
+    }
+
+    function setShiftMinutes(m) {
+      document.getElementById('npMin').value = m;
+      renderNewPresetPreview();
+    }
+
+    function isClock(t) { return /^\d{1,2}:\d{2}$/.test(String(t || '')); }
+
+    function buildShiftedPreset() {
+      const base = getPresets()[document.getElementById('npBase').value];
+      const minutes = Math.abs(Math.round(Number(document.getElementById('npMin').value || 0)));
+      const delta = Number(document.getElementById('npDir').value) * minutes;
+      const from = Number(document.getElementById('npFrom').value);
+      let outOfDay = false;
+      function shift(t) {
+        if (!isClock(t)) return '-';
+        const m = timeToMin(t) + delta;
+        if (m < 0 || m >= 1440) { outOfDay = true; return t; }
+        return minToTime(m);
+      }
+
+      const oldSlots = {}, slots = {};
+      for (let jp = 0; jp <= 9; jp++) {
+        oldSlots[jp] = (base.slots[String(jp)] || ['-', '-']).slice();
+        slots[jp] = jp >= from ? [shift(oldSlots[jp][0]), shift(oldSlots[jp][1])] : oldSlots[jp].slice();
+      }
+
+      // Pakai istirahat preset asal; kalau tidak ada, ambil dari jeda antar-JP (10 menit atau lebih)
+      let source = base.breaks ? JSON.parse(JSON.stringify(base.breaks)) : [];
+      if (!source.length) {
+        for (let jp = 1; jp < 9; jp++) {
+          const a = oldSlots[jp][1], b = oldSlots[jp + 1][0];
+          if (isClock(a) && isClock(b) && timeToMin(b) - timeToMin(a) >= 10) source.push({ afterJp: jp, start: a, end: b, title: 'Istirahat', location: '-' });
+        }
+      }
+      const breaks = source.map(function(g) {
+        if (Number(g.afterJp) >= from) { g.start = shift(g.start); g.end = shift(g.end); }
+        else if (Number(g.afterJp) === from - 1 && isClock(slots[from][0])) { g.end = slots[from][0]; }
+        return g;
+      }).filter(function(g) { return isClock(g.start) && isClock(g.end) && timeToMin(g.end) > timeToMin(g.start); });
+
+      let overlap = '';
+      if (from > 0 && isClock(slots[from][0]) && isClock(slots[from - 1][1]) && timeToMin(slots[from][0]) < timeToMin(slots[from - 1][1])) {
+        overlap = 'JP ' + from + ' (' + slots[from][0] + ') bertabrakan dengan JP ' + (from - 1) + ' yang selesai ' + slots[from - 1][1] + '.';
+      }
+      return { slots: slots, oldSlots: oldSlots, breaks: breaks, outOfDay: outOfDay, overlap: overlap };
+    }
+
+    function renderNewPresetPreview() {
+      const r = buildShiftedPreset();
+      let html = '<p class="font-bold mb-1">Pratinjau (lama → baru)</p>';
+      for (let jp = 0; jp <= 9; jp++) {
+        const changed = r.slots[jp].join() !== r.oldSlots[jp].join();
+        html += '<div class="flex justify-between gap-2"><span>JP ' + jp + '</span><span class="text-slate-400">' + escHtml(r.oldSlots[jp].join(' - ')) + '</span><span class="' + (changed ? 'font-bold text-indigo-500' : '') + '">' + escHtml(r.slots[jp].join(' - ')) + '</span></div>';
+        r.breaks.forEach(function(g) {
+          if (Number(g.afterJp) === jp) html += '<div class="text-emerald-600">☕ ' + escHtml(g.title) + ' ' + g.start + ' - ' + g.end + '</div>';
+        });
+      }
+      if (r.overlap) html += '<p class="text-amber-500 font-semibold">⚠ ' + r.overlap + '</p>';
+      if (r.outOfDay) html += '<p class="text-rose-500 font-semibold">Geseran terlalu besar (melewati tengah malam).</p>';
+      document.getElementById('npPreview').innerHTML = html;
+    }
+
+    function saveNewPreset(confirmed) {
+      const name = document.getElementById('npName').value.replace(/[<>"]/g, '').trim();
+      if (!name) { alert('Isi nama preset.'); return; }
+      const presets = JSON.parse(JSON.stringify(getPresets()));
+      if (Object.keys(presets).some(function(k) { return presets[k].name.toLowerCase() === name.toLowerCase(); })) { alert('Nama preset sudah dipakai.'); return; }
+      const r = buildShiftedPreset();
+      if (r.outOfDay) { alert('Geseran terlalu besar.'); return; }
+      if (r.overlap && confirmed !== true) { askConfirm(r.overlap + ' Tetap simpan?', function() { saveNewPreset(true); }); return; }
+
+      const key = 'CUSTOM_' + Date.now();
+      presets[key] = { name: name, slots: r.slots, breaks: r.breaks };
+      appState.config.presets_json = JSON.stringify(presets);
+      cloudUpsertRow('Config', 'key', { key: 'presets_json', value: appState.config.presets_json });
+      closeModal('modalPreset');
+      renderPresetEditorSelect();
+      document.getElementById('presetEditorSelect').value = key;
+      loadPresetToEditor(key);
+      renderDailyPresetSelector();
+      alert('Preset "' + name + '" dibuat. Pilih di "Mode Jam" pada tab Hari Ini untuk memakainya.');
+    }
+
+    function toggleSchedStudent() {
+      document.getElementById('fieldStudent').classList.toggle('hidden', document.getElementById('schedCategory').value !== 'Les');
+    }
+
+    function openAddScheduleModal() {
+      document.getElementById('modalScheduleTitle').textContent = 'Tambah Jadwal';
+      document.getElementById('schedEditId').value = '';
+      document.getElementById('schedOldScope').value = 'RUTIN';
+      document.getElementById('schedScope').value = 'RUTIN';
+      toggleSchedScopeFields();
+      document.getElementById('schedTimeMode').value = 'JP';
+      toggleSchedTimeMode();
+      document.getElementById('schedTitle').value = '';
+      document.getElementById('schedLocation').value = '';
+      document.getElementById('schedNotes').value = '';
+      document.getElementById('schedCategory').value = 'Sekolah';
+      document.getElementById('schedStudent').innerHTML = studentOptions();
+      toggleSchedStudent();
+      document.getElementById('schedDay').value = getDayName(currentSelectedDate);
+      document.getElementById('schedDate').value = currentSelectedDate;
+      ['schedJpStart', 'schedJpEnd', 'schedStartTime', 'schedEndTime'].forEach(function(f) { document.getElementById(f).value = ''; });
+      document.getElementById('btnDeleteSchedule').classList.add('hidden');
+      document.getElementById('modalSchedule').classList.remove('hidden');
+    }
+
+    function openEditScheduleModal(id, source) {
+      const item = source === 'RUTIN' ? (appState.jadwalRutin||[]).find(function(j) { return j.id === id; }) : (appState.agendaKhusus||[]).find(function(a) { return a.id === id; });
+      if (!item) return;
+      document.getElementById('modalScheduleTitle').textContent = 'Edit Jadwal';
+      document.getElementById('schedEditId').value = id;
+      document.getElementById('schedOldScope').value = source;
+      document.getElementById('schedScope').value = source;
+      toggleSchedScopeFields();
+      document.getElementById('schedCategory').value = item.kategori || 'Sekolah';
+      if (source === 'RUTIN') document.getElementById('schedDay').value = item.hari || 'Senin';
+      else document.getElementById('schedDate').value = item.tanggal || currentSelectedDate;
+      document.getElementById('schedTitle').value = item.judul || '';
+      document.getElementById('schedLocation').value = item.lokasi || '';
+      document.getElementById('schedTimeMode').value = item.mode_waktu || 'JP';
+      toggleSchedTimeMode();
+      document.getElementById('schedJpStart').value = numOr(item.jp_mulai, 1);
+      document.getElementById('schedJpEnd').value = numOr(item.jp_selesai, 2);
+      document.getElementById('schedStartTime').value = item.jam_mulai || '';
+      document.getElementById('schedEndTime').value = item.jam_selesai || '';
+      document.getElementById('schedNotes').value = item.catatan || '';
+      document.getElementById('schedStudent').innerHTML = studentOptions();
+      document.getElementById('schedStudent').value = resolveStudentId(item);
+      toggleSchedStudent();
+      document.getElementById('btnDeleteSchedule').classList.remove('hidden');
+      document.getElementById('modalSchedule').classList.remove('hidden');
+    }
+
+    function saveScheduleItem(confirmed) {
+      const editId = document.getElementById('schedEditId').value;
+      const scope = document.getElementById('schedScope').value;
+      const isRutin = scope === 'RUTIN';
+      const oldScope = document.getElementById('schedOldScope').value;
+      const moved = !!editId && oldScope !== scope;
+      const oldList = (oldScope === 'RUTIN' ? appState.jadwalRutin : appState.agendaKhusus) || [];
+      const old = (editId && oldList.find(function(r) { return r.id === editId; })) || {};
+      const id = (editId && !moved) ? editId : ((isRutin ? 'JR-' : 'AG-') + Date.now());
+      const isLes = document.getElementById('schedCategory').value === 'Les';
+      const studentId = isLes ? document.getElementById('schedStudent').value : '';
+      if (isLes && !studentId && confirmed !== true) { askConfirm('Siswa les belum dipilih. Tetap simpan?', function() { saveScheduleItem(true); }); return; }
+
+      const obj = {
+        id: id,
+        kategori: document.getElementById('schedCategory').value,
+        mode_waktu: document.getElementById('schedTimeMode').value,
+        jp_mulai: Math.max(0, Math.min(9, numOr(document.getElementById('schedJpStart').value, 1))),
+        jp_selesai: Math.max(0, Math.min(9, numOr(document.getElementById('schedJpEnd').value, 2))),
+        jam_mulai: document.getElementById('schedStartTime').value,
+        jam_selesai: document.getElementById('schedEndTime').value,
+        judul: document.getElementById('schedTitle').value || 'Agenda',
+        lokasi: document.getElementById('schedLocation').value || '-',
+        id_siswa: studentId,
+        catatan: document.getElementById('schedNotes').value
+      };
+
+      // Pindah Rutin <-> Khusus: hapus entri lama agar tidak dobel
+      if (moved) {
+        if (oldScope === 'RUTIN') {
+          appState.jadwalRutin = oldList.filter(function(r) { return r.id !== editId; });
+          cloudDeleteRow('Jadwal_Rutin', 'id', editId);
+        } else {
+          appState.agendaKhusus = oldList.filter(function(r) { return r.id !== editId; });
+          cloudDeleteRow('Agenda_Khusus', 'id', editId);
+        }
+      }
+
+      if (isRutin) {
+        obj.hari = document.getElementById('schedDay').value;
+        obj.status_jadwal = old.status_jadwal || 'Reguler';
+        if (!appState.jadwalRutin) appState.jadwalRutin = [];
+        const idx = appState.jadwalRutin.findIndex(function(j) { return j.id === id; });
+        if (idx > -1) appState.jadwalRutin[idx] = obj;
+        else appState.jadwalRutin.push(obj);
+        cloudUpsertRow('Jadwal_Rutin', 'id', obj);
+      } else {
+        obj.tanggal = document.getElementById('schedDate').value || currentSelectedDate;
+        if (!appState.agendaKhusus) appState.agendaKhusus = [];
+        const idx = appState.agendaKhusus.findIndex(function(a) { return a.id === id; });
+        if (idx > -1) appState.agendaKhusus[idx] = obj;
+        else appState.agendaKhusus.push(obj);
+        cloudUpsertRow('Agenda_Khusus', 'id', obj);
+      }
+
+      closeModal('modalSchedule');
+      renderTodayDashboard();
+      renderMasterScheduleList();
+    }
+
+    function deleteCurrentSchedule() {
+      const id = document.getElementById('schedEditId').value;
+      const scope = document.getElementById('schedOldScope').value;
+      if (!id) return;
+      askConfirm('Hapus jadwal ini?', function() {
+        if (scope === 'RUTIN') {
+          appState.jadwalRutin = (appState.jadwalRutin||[]).filter(function(j) { return j.id !== id; });
+          cloudDeleteRow('Jadwal_Rutin', 'id', id);
+        } else {
+          appState.agendaKhusus = (appState.agendaKhusus||[]).filter(function(a) { return a.id !== id; });
+          cloudDeleteRow('Agenda_Khusus', 'id', id);
+        }
+        closeModal('modalSchedule');
+        renderTodayDashboard();
+        renderMasterScheduleList();
+      });
+    }
+
+    function toggleSchedScopeFields() {
+      const s = document.getElementById('schedScope').value;
+      document.getElementById('fieldHariRutin').classList.toggle('hidden', s !== 'RUTIN');
+      document.getElementById('fieldTanggalKhusus').classList.toggle('hidden', s === 'RUTIN');
+    }
+
+    function toggleSchedTimeMode() {
+      const m = document.getElementById('schedTimeMode').value;
+      document.getElementById('fieldJamManual').classList.toggle('hidden', m !== 'JAM');
+      document.getElementById('fieldJpSelect').classList.toggle('hidden', m !== 'JP');
+    }
+
+    function openQrisModal() {
+      document.getElementById('qrisModalImg').src = appState.config.qris_url || '';
+      document.getElementById('qrisBankLabel').textContent = appState.config.info_rekening || '';
+      document.getElementById('modalQris').classList.remove('hidden');
+    }
+
+    function renderSettingsTab() {
+      document.getElementById('cfgPhotoQuality').value = getPhotoQuality();
+      document.getElementById('cfgBankInfo').value = appState.config.info_rekening || '';
+      document.getElementById('cfgQrisUrl').value = appState.config.qris_url || '';
+      document.getElementById('cfgWaTemplate').value = appState.config.wa_template || DEFAULT_WA_TEMPLATE;
+    }
+
+    function saveSettingsConfig() {
+      appState.config.info_rekening = document.getElementById('cfgBankInfo').value;
+      appState.config.qris_url = document.getElementById('cfgQrisUrl').value;
+      appState.config.wa_template = document.getElementById('cfgWaTemplate').value;
+      updateLocalCache();
+      sendApiPost({ action: 'saveConfigBatch', configObj: appState.config });
+      alert('Pengaturan berhasil disimpan!');
+    }
+
+    function exportJurnalToCSV() {
+      const list = sortedJurnal(filterJurnal(document.getElementById('csvFilterMonth').value, document.getElementById('csvFilterClass').value)).reverse();
+      if (!list.length) { alert('Tidak ada jurnal untuk pilihan ini.'); return; }
+      function cell(v) { return '"' + String(v || '').replace(/"/g, '""') + '"'; }
+      const csv = ['No,Tanggal,Kategori,Kelas,Materi,PR,Link_Foto'].concat(list.map(function(j, i) {
+        return [i + 1, cell(j.tanggal), cell(j.kategori || 'Sekolah'), cell(j.kelas), cell(j.materi), cell(j.catatan_pr), cell(j.foto_urls)].join(',');
+      })).join('\r\n');
+      const blob = new Blob(['\uFEFF'+csv], {type:'text/csv;charset=utf-8;'});
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'Jurnal_Mengajar.csv'; a.click();
+    }
+
+    function switchTab(t) {
+      ['today', 'schedule', 'jurnal', 'catatan', 'settings'].forEach(function(name) {
+        document.getElementById('tab-' + name).classList.toggle('hidden', name !== t);
+        const nb = document.getElementById('nav-' + name);
+        if (nb) nb.className = name === t ? 'flex flex-col items-center py-1 text-indigo-600 dark:text-indigo-400' : 'flex flex-col items-center py-1 text-slate-400';
+        const sb = document.getElementById('side-' + name);
+        if (sb) sb.className = name === t ? 'w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow-sm transition' : 'w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition';
+      });
+      if (t === 'settings') { renderSettingsTab(); renderJurnalRules(); }
+      if (t === 'jurnal') renderJurnalTab();
+    }
+
+    function switchSchedSubTab(sub) {
+      ['rekap-les', 'slot', 'list', 'preset'].forEach(function(s) {
+        document.getElementById('subTab-' + s).classList.toggle('hidden', s !== sub);
+        const btn = document.getElementById('subBtn-' + s);
+        if (btn) btn.className = s === sub ? 'py-2 rounded-lg bg-white dark:bg-slate-800 shadow-sm text-indigo-600 dark:text-indigo-400' : 'py-2 rounded-lg text-slate-500';
+      });
+    }
+
+    function switchCatatanSubTab(sub) {
+      ['referensi', 'agenda'].forEach(function(s) {
+        document.getElementById('catSub-' + s).classList.toggle('hidden', s !== sub);
+        const btn = document.getElementById('catBtn-' + s);
+        if (btn) btn.className = s === sub ? 'py-2 rounded-lg bg-white dark:bg-slate-800 shadow-sm text-indigo-600 dark:text-indigo-400' : 'py-2 rounded-lg text-slate-500';
+      });
+    }
+
+    // Pengganti confirm() bawaan, yang bisa diblokir di sebagian browser/APK
+    function askConfirm(message, onYes) {
+      document.getElementById('confirmText').textContent = message;
+      document.getElementById('confirmYes').onclick = function() { closeModal('modalConfirm'); onYes(); };
+      document.getElementById('modalConfirm').classList.remove('hidden');
+    }
+
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+    function formatRupiah(n) { return 'Rp ' + Number(n||0).toLocaleString('id-ID'); }
+    
+    function formatDateIndo(dateStr) {
+      if (!dateStr) return '';
+      const months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+      const parts = String(dateStr).split('-').map(Number);
+      if (parts.length !== 3) return dateStr;
+      return parts[2] + ' ' + (months[parts[1] - 1] || '') + ' ' + parts[0];
+    }
+
+    function formatDateShort(dateStr) {
+      if (!dateStr) return '';
+      const parts = String(dateStr).split('-');
+      if (parts.length !== 3) return dateStr;
+      return parts[2] + '/' + parts[1];
+    }
+
+    function shiftDate(d) {
+      const p = currentSelectedDate.split('-').map(Number);
+      const dt = new Date(p[0], p[1]-1, p[2]+d);
+      currentSelectedDate = dt.getFullYear() + '-' + String(dt.getMonth()+1).padStart(2,'0') + '-' + String(dt.getDate()).padStart(2,'0');
+      document.getElementById('selectedDateInput').value = currentSelectedDate;
+      renderAll();
+    }
+    function onDateChange(v) { if (v) { currentSelectedDate = v; renderAll(); } }
+    function goToday() { currentSelectedDate = getTodayStr(); document.getElementById('selectedDateInput').value = currentSelectedDate; renderAll(); }
+    function toggleTheme() { document.documentElement.classList.toggle('dark'); }
+  
+  
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function() { navigator.serviceWorker.register('./sw.js'); });
+    }
+  </script>
+</body>
+</html>
