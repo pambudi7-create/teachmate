@@ -542,7 +542,7 @@
     <form class='bg-white dark:bg-slate-900 w-full max-w-xs rounded-2xl p-6 space-y-3 shadow-xl text-center' onsubmit='submitPin(event)'>
       <i class='fa-solid fa-lock text-indigo-500 text-2xl'></i>
       <h3 class='font-bold text-sm'>Masukkan PIN</h3>
-      <input autocomplete='current-password' class='w-full text-center text-lg tracking-widest bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-2' id='pinInput' inputmode='numeric' type='password'>
+      <input autocomplete='current-password' class='w-full text-center text-lg tracking-widest bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-2' id='pinInput' inputmode='text' autocapitalize='none' autocorrect='off' spellcheck='false' type='password'>
       <p class='text-xs text-rose-500 min-h-[16px]' id='pinError'></p>
       <button class='w-full py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-bold' id='pinButton' type='submit'>Masuk</button>
     </form>
